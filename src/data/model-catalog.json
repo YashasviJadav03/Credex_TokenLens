@@ -1,0 +1,641 @@
+{
+  "catalogVersion": "2026-12-16.1",
+  "checkedAt": "2026-12-16",
+  "models": [
+    {
+      "id": "gpt-6.3-astra",
+      "provider": "openai",
+      "displayName": "GPT-6.3 Astra",
+      "tierLabel": "flagship",
+      "deprecated": false,
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "pricing": {
+        "input": 8000000,
+        "output": 40000000,
+        "cachedInput": 400000,
+        "cacheWrite": 10000000,
+        "batchInput": 4000000,
+        "batchOutput": 20000000
+      },
+      "taskTier": {
+        "chat": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "code_generation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "rag_qa": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "agentic": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" }
+      },
+      "pricingSource": "https://openai.com/api/pricing/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "provider": "openai",
+      "displayName": "GPT-6.2 Sol",
+      "tierLabel": "mid",
+      "deprecated": false,
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "pricing": {
+        "input": 2000000,
+        "output": 10000000,
+        "cachedInput": 100000,
+        "cacheWrite": 2500000,
+        "batchInput": 1000000,
+        "batchOutput": 5000000
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" },
+        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://openai.com/api/pricing/" }
+      },
+      "pricingSource": "https://openai.com/api/pricing/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "provider": "openai",
+      "displayName": "GPT-6.1 Terra",
+      "tierLabel": "mid",
+      "deprecated": false,
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "pricing": {
+        "input": 1000000,
+        "output": 5000000,
+        "cachedInput": 50000,
+        "cacheWrite": 1250000,
+        "batchInput": 500000,
+        "batchOutput": 2500000
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra" },
+        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra" },
+        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra" }
+      },
+      "pricingSource": "https://openai.com/api/pricing/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "openai",
+      "displayName": "GPT-6 Luna",
+      "tierLabel": "smallest",
+      "deprecated": false,
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "pricing": {
+        "input": 100000,
+        "output": 500000,
+        "cachedInput": 10000,
+        "cacheWrite": 125000,
+        "batchInput": 50000,
+        "batchOutput": 250000
+      },
+      "taskTier": {
+        "chat": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna" },
+        "summarisation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna" },
+        "code_generation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna" },
+        "rag_qa": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna" },
+        "agentic": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna" }
+      },
+      "pricingSource": "https://openai.com/api/pricing/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "provider": "anthropic",
+      "displayName": "Claude Fable 5.2",
+      "tierLabel": "flagship",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "pricing": {
+        "input": 8000000,
+        "output": 40000000,
+        "cachedInput": 200000,
+        "cacheWrite": 10000000,
+        "batchInput": 4000000,
+        "batchOutput": 20000000
+      },
+      "taskTier": {
+        "chat": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "code_generation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "rag_qa": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "agentic": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" }
+      },
+      "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "provider": "anthropic",
+      "displayName": "Claude Opus 5.5",
+      "tierLabel": "upper-mid",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "pricing": {
+        "input": 4000000,
+        "output": 20000000,
+        "cachedInput": 200000,
+        "cacheWrite": 5000000,
+        "batchInput": 2000000,
+        "batchOutput": 10000000
+      },
+      "taskTier": {
+        "chat": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "code_generation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "rag_qa": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "agentic": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" }
+      },
+      "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "displayName": "Claude Sonnet 5.5",
+      "tierLabel": "mid",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "pricing": {
+        "input": 2000000,
+        "output": 10000000,
+        "cachedInput": 100000,
+        "cacheWrite": 2500000,
+        "batchInput": 1000000,
+        "batchOutput": 5000000
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" }
+      },
+      "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "displayName": "Claude Haiku 5.5",
+      "tierLabel": "smallest",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "minCacheTokensOverride": 512,
+      "pricing": {
+        "input": 100000,
+        "output": 500000,
+        "cachedInput": 10000,
+        "cacheWrite": 125000,
+        "batchInput": 50000,
+        "batchOutput": 250000
+      },
+      "taskTier": {
+        "chat": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "summarisation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "code_generation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "rag_qa": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+        "agentic": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview" }
+      },
+      "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "provider": "google",
+      "displayName": "Gemini 4 Carbon",
+      "tierLabel": "flagship",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 1000000,
+      "pricing": {
+        "input": 4000000,
+        "output": 20000000,
+        "cachedInput": 200000,
+        "cacheWrite": 0,
+        "batchInput": 2000000,
+        "batchOutput": 10000000
+      },
+      "taskTier": {
+        "chat": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "code_generation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "rag_qa": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "agentic": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" }
+      },
+      "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gemini-4-neon",
+      "provider": "google",
+      "displayName": "Gemini 4 Neon",
+      "tierLabel": "upper-mid",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 1000000,
+      "pricing": {
+        "input": 3000000,
+        "output": 15000000,
+        "cachedInput": 150000,
+        "cacheWrite": 0,
+        "batchInput": 1500000,
+        "batchOutput": 7500000
+      },
+      "taskTier": {
+        "chat": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "rag_qa": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" }
+      },
+      "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "provider": "google",
+      "displayName": "Gemini 4 Hydrogen",
+      "tierLabel": "mid",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 1000000,
+      "pricing": {
+        "input": 1500000,
+        "output": 7500000,
+        "cachedInput": 75000,
+        "cacheWrite": 0,
+        "batchInput": 750000,
+        "batchOutput": 3750000
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" }
+      },
+      "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "provider": "google",
+      "displayName": "Gemini 3.8 Flash",
+      "tierLabel": "small-mid",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 65536,
+      "pricing": {
+        "input": 750000,
+        "output": 3750000,
+        "cachedInput": 75000,
+        "cacheWrite": 0,
+        "batchInput": 375000,
+        "batchOutput": 1875000
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" }
+      },
+      "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "google",
+      "displayName": "Gemini 3.5 Flash-Lite",
+      "tierLabel": "smallest",
+      "deprecated": false,
+      "contextWindow": 1048576,
+      "maxOutputTokens": 65536,
+      "pricing": {
+        "input": 300000,
+        "output": 2500000,
+        "cachedInput": 30000,
+        "cacheWrite": 0
+      },
+      "taskTier": {
+        "chat": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "summarisation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "code_generation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "rag_qa": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+        "agentic": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://ai.google.dev/gemini-api/docs/pricing" }
+      },
+      "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "mistral-large-4-0",
+      "provider": "mistral",
+      "displayName": "Mistral Large 4",
+      "tierLabel": "flagship",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 1000000,
+      "pricing": {
+        "input": 700000,
+        "output": 2100000,
+        "cachedInput": 70000,
+        "cacheWrite": 0,
+        "batchInput": 350000,
+        "batchOutput": 1050000
+      },
+      "taskTier": {
+        "chat": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-4-0" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-4-0" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-4-0" },
+        "code_generation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-4-0" },
+        "rag_qa": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-4-0" },
+        "agentic": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-4-0" }
+      },
+      "pricingSource": "https://docs.mistral.ai/models/mistral-large-4-0",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "mistral-medium-3-5",
+      "provider": "mistral",
+      "displayName": "Mistral Medium 3.5 (Deprecated)",
+      "tierLabel": "upper-mid",
+      "deprecated": true,
+      "contextWindow": 256000,
+      "maxOutputTokens": 256000,
+      "pricing": {
+        "input": 1500000,
+        "output": 7500000,
+        "batchInput": 750000,
+        "batchOutput": 3750000
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
+        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
+        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" }
+      },
+      "pricingSource": "https://docs.mistral.ai/models/mistral-medium-3-5",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "mistral-large-2512",
+      "provider": "mistral",
+      "displayName": "Mistral Large 3 (Deprecated)",
+      "tierLabel": "mid",
+      "deprecated": true,
+      "contextWindow": 256000,
+      "maxOutputTokens": 256000,
+      "pricing": {
+        "input": 500000,
+        "output": 1500000,
+        "cachedInput": 50000,
+        "cacheWrite": 0,
+        "batchInput": 250000,
+        "batchOutput": 750000
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
+        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
+        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" }
+      },
+      "pricingSource": "https://docs.mistral.ai/models/mistral-large-3-25-12",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "mistral-small-2603",
+      "provider": "mistral",
+      "displayName": "Mistral Small 4",
+      "tierLabel": "small",
+      "deprecated": false,
+      "contextWindow": 262144,
+      "maxOutputTokens": 262144,
+      "pricing": {
+        "input": 150000,
+        "output": 600000,
+        "cachedInput": 15000,
+        "cacheWrite": 0,
+        "batchInput": 75000,
+        "batchOutput": 300000
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-small-4" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-small-4" },
+        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-small-4" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-small-4" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-small-4" },
+        "agentic": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-small-4" }
+      },
+      "pricingSource": "https://docs.mistral.ai/models/mistral-small-4",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "ministral-3-3b-2512",
+      "provider": "mistral",
+      "displayName": "Ministral 3 (3B)",
+      "tierLabel": "smallest",
+      "deprecated": false,
+      "contextWindow": 256000,
+      "maxOutputTokens": 256000,
+      "pricing": {
+        "input": 100000,
+        "output": 100000,
+        "cachedInput": 10000,
+        "cacheWrite": 0,
+        "batchInput": 50000,
+        "batchOutput": 50000
+      },
+      "taskTier": {
+        "chat": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/inference/pricing" },
+        "classification_extraction": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/inference/pricing" },
+        "summarisation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/inference/pricing" },
+        "code_generation": null,
+        "rag_qa": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/inference/pricing" },
+        "agentic": null
+      },
+      "pricingSource": "https://docs.mistral.ai/inference/pricing",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "displayName": "DeepSeek V4 Pro",
+      "tierLabel": "flagship",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 384000,
+      "pricing": {
+        "input": 660000,
+        "output": 1980000,
+        "cachedInput": 22000,
+        "cacheWrite": 0,
+        "peakInput": 1320000,
+        "peakCachedInput": 44000,
+        "peakOutput": 3960000
+      },
+      "taskTier": {
+        "chat": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "code_generation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "rag_qa": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "agentic": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" }
+      },
+      "pricingSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "deepseek-flash",
+      "provider": "deepseek",
+      "displayName": "DeepSeek V4.1 Flash",
+      "tierLabel": "small",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 384000,
+      "pricing": {
+        "input": 150000,
+        "output": 600000,
+        "cachedInput": 3000,
+        "cacheWrite": 0,
+        "peakInput": 300000,
+        "peakCachedInput": 6000,
+        "peakOutput": 1200000
+      },
+      "taskTier": {
+        "chat": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "summarisation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "code_generation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "rag_qa": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        "agentic": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://api-docs.deepseek.com/quick_start/pricing/" }
+      },
+      "pricingSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "Qwen/Qwen4-Max",
+      "provider": "together",
+      "displayName": "Qwen4 Max (Together)",
+      "tierLabel": "flagship",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": null,
+      "pricing": {
+        "input": 1500000,
+        "output": 4500000,
+        "cachedInput": 75000,
+        "cacheWrite": 0
+      },
+      "taskTier": {
+        "chat": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "classification_extraction": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "summarisation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "code_generation": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "rag_qa": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "agentic": { "tier": "A", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" }
+      },
+      "pricingSource": "https://docs.together.ai/docs/changelog",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "tencent/Hy4",
+      "provider": "together",
+      "displayName": "Tencent Hy4 (Together)",
+      "tierLabel": "mid",
+      "deprecated": false,
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "pricing": {
+        "input": 830000,
+        "output": 2500000,
+        "cachedInput": 42000,
+        "cacheWrite": 0
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" },
+        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/changelog" }
+      },
+      "pricingSource": "https://docs.together.ai/docs/changelog",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "Qwen/Qwen3.8-Flash",
+      "provider": "together",
+      "displayName": "Qwen3.8 Flash (Together)",
+      "tierLabel": "small-mid",
+      "deprecated": false,
+      "contextWindow": 1000000,
+      "maxOutputTokens": null,
+      "pricing": {
+        "input": 150000,
+        "output": 470000
+      },
+      "taskTier": {
+        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" },
+        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" },
+        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" },
+        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" },
+        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" },
+        "agentic": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" }
+      },
+      "pricingSource": "https://docs.together.ai/docs/serverless-models",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "Qwen/Qwen3.5-9B",
+      "provider": "together",
+      "displayName": "Qwen3.5 9B (Together)",
+      "tierLabel": "smallest",
+      "deprecated": false,
+      "contextWindow": 262144,
+      "maxOutputTokens": null,
+      "pricing": {
+        "input": 170000,
+        "output": 250000
+      },
+      "taskTier": {
+        "chat": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" },
+        "classification_extraction": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" },
+        "summarisation": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" },
+        "code_generation": null,
+        "rag_qa": { "tier": "C", "basis": "judgment", "evidenceUrl": "https://docs.together.ai/docs/serverless-models" },
+        "agentic": null
+      },
+      "pricingSource": "https://docs.together.ai/docs/serverless-models",
+      "checkedAt": "2026-12-16"
+    }
+  ]
+}
