@@ -138,10 +138,22 @@ function evaluateRoutingPlan(
     routedRates,
   );
 
-  const afterCaching =
-    stayLevers.afterCachingMicroDollars + routedLevers.afterCachingMicroDollars;
-  const afterBatch =
-    stayLevers.afterBatchMicroDollars + routedLevers.afterBatchMicroDollars;
+  const stayAfterCaching = stayLevers.cachingApplied
+    ? stayLevers.afterCachingMicroDollars
+    : stayStd;
+  const stayAfterBatch = stayLevers.batchApplied
+    ? stayLevers.afterBatchMicroDollars
+    : stayAfterCaching;
+
+  const routedAfterCaching = routedLevers.cachingApplied
+    ? routedLevers.afterCachingMicroDollars
+    : routedStd;
+  const routedAfterBatch = routedLevers.batchApplied
+    ? routedLevers.afterBatchMicroDollars
+    : routedAfterCaching;
+
+  const afterCaching = stayAfterCaching + routedAfterCaching;
+  const afterBatch = stayAfterBatch + routedAfterBatch;
 
   const routingSavings = Math.max(0, baselineMicroDollars - afterModelChange);
   const cachingSavings = Math.max(0, afterModelChange - afterCaching);
