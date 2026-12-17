@@ -46,16 +46,18 @@ function evaluateSingleModelPlan(
     rates,
   );
 
+  const afterCaching = levers.cachingApplied
+    ? levers.afterCachingMicroDollars
+    : afterModelChange;
+  const afterBatch = levers.batchApplied ? levers.afterBatchMicroDollars : afterCaching;
+
   const downgradeSavings = isCurrentModel
     ? 0
     : Math.max(0, baselineMicroDollars - afterModelChange);
-  const cachingSavings = Math.max(0, afterModelChange - levers.afterCachingMicroDollars);
-  const batchSavings = Math.max(
-    0,
-    levers.afterCachingMicroDollars - levers.afterBatchMicroDollars,
-  );
+  const cachingSavings = Math.max(0, afterModelChange - afterCaching);
+  const batchSavings = Math.max(0, afterCaching - afterBatch);
 
-  const totalSavings = baselineMicroDollars - levers.afterBatchMicroDollars;
+  const totalSavings = baselineMicroDollars - afterBatch;
   const strategy: RecommendedStrategy =
     totalSavings <= 0
       ? "already_efficient"
@@ -67,8 +69,8 @@ function evaluateSingleModelPlan(
     strategy,
     primaryModel: model,
     afterModelChangeMicroDollars: afterModelChange,
-    afterCachingMicroDollars: levers.afterCachingMicroDollars,
-    afterBatchMicroDollars: levers.afterBatchMicroDollars,
+    afterCachingMicroDollars: afterCaching,
+    afterBatchMicroDollars: afterBatch,
     leverSavings:
       totalSavings <= 0
         ? { downgrade: 0, routing: 0, caching: 0, batch: 0 }
