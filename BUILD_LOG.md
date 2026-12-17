@@ -23,3 +23,38 @@
 - Implement AI-based workload extraction with schema validation and manual fallback.
 - Set up Redis-based rate limiting and daily LLM spending limits.
 - Try to complete my first customer conversation to better understand real user requirements.
+
+## Day 2 — 2026-12-17
+
+**Hours worked:** ~2 hours (53 minutes git span from `495dcd2` (10:59) to `0330357` (11:53) + Vercel deployment debugging and verification)
+
+**Shipped today:**
+- Built the manual workload input form where users can add, edit and remove multiple workloads. Also added local storage so that users do not lose their entered data after refreshing the page.
+- Built the landing page with FAQs, supported providers, a clearly labelled example and a sample report to help users understand the product.
+- Implemented AI-based workload extraction from natural language. Users can review and correct the extracted information before proceeding with the calculation.
+- Added rate limiting and a daily $5 spending limit using Upstash Redis to prevent unnecessary API usage and unexpected costs.
+- Set up the Supabase database for storing reports, leads and events.
+- Developed backend APIs for cost optimization, creating and retrieving reports, fetching model information and checking application health.
+- Made sure that personal information is not exposed through publicly shared reports.
+- Added more tests for AI extraction, budget limits and data privacy. All 39 tests passed.
+- Completed `PROMPTS.md`, `MODEL_TIERS.md` and `DEVLOG.md`.
+
+**Learned:**
+- Learned how to manage form data using React Hook Form, Zod and Zustand without losing data on page refresh.
+- Understood how Redis can handle multiple API requests at the same time while maintaining a fixed daily spending limit.
+- Learned why AI-generated responses should be validated and confirmed by users instead of trusting them directly.
+- Understood the importance of calculating costs again on the server rather than trusting values sent from the frontend.
+- Learned how to separate public report data from private user information.
+
+**Stuck on:**
+- Faced a small rounding issue in the routing cost calculation, which was fixed.
+- Ran into a Vercel build error because some backend dependencies were missing from the committed package files. Fixed it by updating and committing both package files.
+- Had to carefully handle multiple requests reaching the budget limiter at the same time to make sure the daily spending limit was not exceeded.
+
+**Tomorrow:**
+- Build the complete results dashboard with cost comparisons, savings charts and model recommendations.
+- Implement email capture and report-sharing functionality.
+- Integrate transactional emails for sending report links to users.
+- Work on dynamic Open Graph images for shared reports.
+- Improve the UI, mobile responsiveness and overall user experience.
+- Work on customer conversations and collect feedback from potential users.
