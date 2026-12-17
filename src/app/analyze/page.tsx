@@ -9,6 +9,7 @@ export const metadata = {
 };
 
 export default function AnalyzePage() {
+  const aiIntakeEnabled = process.env.AI_INTAKE_ENABLED !== "false";
   return (
     <div className="min-h-screen bg-[#f8faf9] text-[#102820]">
       <header className="border-b border-[#dce5e1] bg-white">
@@ -38,7 +39,7 @@ export default function AnalyzePage() {
             </div>
           }
         >
-          <AnalyzeClient />
+          <AnalyzeClient aiIntakeEnabled={aiIntakeEnabled} />
         </Suspense>
       </main>
     </div>
