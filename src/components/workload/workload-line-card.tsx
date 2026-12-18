@@ -304,6 +304,30 @@ export function WorkloadLineCard({
         </div>
       </div>
 
+      <details className="mt-3 rounded-lg border border-[#eef3f1] bg-[#f8faf9] px-3.5 py-2.5 text-xs text-[#475569]">
+        <summary className="cursor-pointer font-medium text-[#102820] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#126C5D] rounded">
+          Where do I find these numbers?
+        </summary>
+        <ul className="mt-2 space-y-1.5 list-disc list-inside">
+          <li>
+            <strong>Input vs. output tokens:</strong> Input tokens are everything you send in a
+            request (system prompt, conversation history, retrieved docs, user message). Output
+            tokens are the model&apos;s generated reply.
+          </li>
+          <li>
+            <strong>Where to look:</strong> Check your provider&apos;s usage dashboard (OpenAI Usage,
+            Anthropic Console, Google AI Studio) or the <code className="font-mono">usage</code>{" "}
+            object returned in API responses (<code className="font-mono">prompt_tokens</code> /{" "}
+            <code className="font-mono">completion_tokens</code>).
+          </li>
+          <li>
+            <strong>How to estimate:</strong> Divide total monthly input (or output) tokens by your
+            monthly request count, or use ~1 token per 4 English characters. Approximate values are
+            fine for an initial cost audit.
+          </li>
+        </ul>
+      </details>
+
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-lg border border-[#eef3f1] bg-[#f8faf9] p-3">
           <div className="flex items-center justify-between gap-2 mb-1">
