@@ -58,3 +58,42 @@
 - Work on dynamic Open Graph images for shared reports.
 - Improve the UI, mobile responsiveness and overall user experience.
 - Work on customer conversations and collect feedback from potential users.
+
+## Day 3 — 2026-12-18
+
+**Hours worked:** Approximately 4 hours 36 minutes (estimated from `42b4d08` (15:00) to `b17f318` (19:36))
+
+**Shipped today:**
+- Built the complete results dashboard where users can view their current monthly costs, optimized costs, annual savings and alternative model recommendations.
+- Added charts and tables to explain how much money users can save through model switching, routing, caching and batch processing.
+- Added the top three alternative model recommendations along with their pricing, quality levels and trade-offs.
+- Added different recommendations based on the amount of money users can save. Also handled cases where users are already using a cost-efficient setup.
+- Implemented email collection and integrated Resend for sending report links. Added rate limiting and validation to prevent spam and unnecessary requests.
+- Made sure that user information is saved before sending the email so that an email delivery failure does not affect the entire process.
+- Added dynamic Open Graph images for shared reports, a privacy page, `sitemap.ts` and `robots.txt`.
+- Improved the accessibility and mobile responsiveness of the website by fixing text contrast, adding keyboard navigation support and improving form controls.
+- Added Playwright tests for important user journeys, including AI workload extraction, manual fallback and mobile responsiveness.
+- Completed `ARCHITECTURE.md`, `TESTS.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `METRICS.md` and `LANDING_COPY.md`. Also updated `README.md`.
+- Added more unit tests, bringing the total number of Vitest tests to 47.
+
+**Learned:**
+- Learned how to use dynamic imports to avoid loading heavy chart components unnecessarily and improve page performance.
+- Understood how Next.js handles dynamic routes and why Suspense boundaries are important when working with dynamic route parameters.
+- Learned how to handle email delivery failures without affecting other parts of the application.
+- Understood that showing savings alone is not enough. Users should also understand why a particular model is recommended and what trade-offs are involved.
+- Learned more about accessibility and how small changes in text contrast, keyboard navigation and form controls can improve the overall user experience.
+- Understood the importance of thinking about the business side of a product, including customer acquisition, conversion rates and revenue.
+
+**Stuck on:**
+- Faced a Next.js build issue while implementing the dynamic report page. Fixed it by handling the dynamic route parameters inside a Suspense boundary.
+- Had to carefully handle email delivery failures and rate limiting without making the process difficult for genuine users.
+- Still need to verify the email delivery flow on the deployed website and check the actual Lighthouse scores.
+- Customer conversations are still pending.
+
+**Tomorrow:**
+- Talk to developers who use paid LLM APIs and understand their problems with managing API costs.
+- Collect feedback on TokenLens and make improvements based on their suggestions.
+- Run Lighthouse tests on the deployed website and fix any performance or accessibility issues.
+- Verify the complete report-sharing and email delivery flow.
+- Capture screenshots of the main pages and record a short demonstration video.
+- Continue testing the application and complete the remaining documentation.
