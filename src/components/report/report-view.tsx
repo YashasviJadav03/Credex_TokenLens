@@ -4,6 +4,7 @@ import { MODEL_CATALOG } from "@/data/catalog";
 import { LeverChart } from "@/components/charts/lever-chart";
 import type { PublicReportDto } from "@/features/reports/dto";
 import { getSavingsBand } from "@/features/reports/savings-bands";
+import { BeforeSwitchingChecklist } from "./before-switching-checklist";
 import { CopyLinkButton } from "./copy-link-button";
 import { LeadCaptureCard } from "./lead-capture-card";
 
@@ -242,6 +243,9 @@ export function ReportView({
             </article>
           ))}
         </section>
+
+        {/* Before switching models checklist */}
+        <BeforeSwitchingChecklist />
 
         {/* Conditional Lead Capture / Conversion Flow (shown AFTER results) */}
         <LeadCaptureCard
