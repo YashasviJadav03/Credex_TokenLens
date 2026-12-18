@@ -1,6 +1,9 @@
 "use client";
 
-import type { OptimizationReport } from "@/features/optimizer/types";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Loader2, Share2 } from "lucide-react";
+import type { OptimizationReport, Workload } from "@/features/optimizer/types";
 
 function formatUsd(microDollars: number): string {
   return `$${(microDollars / 1_000_000).toLocaleString("en-US", {
@@ -9,8 +12,45 @@ function formatUsd(microDollars: number): string {
   })}`;
 }
 
-export function TempResultsPreview({ report }: { report: OptimizationReport }) {
+export function TempResultsPreview({
+  report,
+  workloads,
+}: {
+  report: OptimizationReport;
+  workloads: Workload[];
+}) {
+  const router = useRouter();
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const isZero = report.totalMonthlySavingsMicroDollars === 0;
+
+  const handleSaveAndShare = async () => {
+    setSaveError(null);
+    setSaving(true);
+    try {
+      const res = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ workloads }),
+      });
+      const json = (await res.json()) as {
+        success: boolean;
+        id?: string;
+        error?: { message?: string };
+      };
+      if (!res.ok || !json.success || !json.id) {
+        setSaveError(
+          json.error?.message ?? "Could not save public report. Check database configuration.",
+        );
+        return;
+      }
+      router.push(`/report/${json.id}`);
+    } catch {
+      setSaveError("Network error saving report. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <section
@@ -106,6 +146,38 @@ export function TempResultsPreview({ report }: { report: OptimizationReport }) {
         </span>{" "}
         (never merged into the list-price savings above).
       </div>
+
+      <div className="mt-6 flex flex-col gap-3 border-t border-[#eef3f1] pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-[#475569]">
+          <strong>Before sharing:</strong> Saving generates a public URL showing your models,
+          token volumes, and estimated savings. Your line labels, email, and raw descriptions are
+          never included.
+        </p>
+        <button
+          type="button"
+          disabled={saving}
+          onClick={handleSaveAndShare}
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#126C5D] px-5 py-3 text-xs font-semibold text-white hover:bg-[#0e574b] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#126C5D] focus-visible:ring-offset-2"
+        >
+          {saving ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              Saving report…
+            </>
+          ) : (
+            <>
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Save &amp; view full shareable report
+            </>
+          )}
+        </button>
+      </div>
+
+      {saveError && (
+        <p role="alert" className="mt-3 text-xs text-red-700">
+          {saveError}
+        </p>
+      )}
     </section>
   );
 }

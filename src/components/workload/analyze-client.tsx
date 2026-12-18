@@ -311,7 +311,7 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
         </form>
       </div>
 
-      {report && <TempResultsPreview report={report} />}
+      {report && <TempResultsPreview report={report} workloads={workloads} />}
     </div>
   );
 }
