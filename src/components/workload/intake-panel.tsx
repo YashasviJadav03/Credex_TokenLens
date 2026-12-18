@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Sparkles } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, ShieldCheck, Sparkles } from "lucide-react";
 import { MODEL_CATALOG } from "@/data/catalog";
 import type { ExtractedWorkload } from "@/features/intake/schema";
 import { MAX_INTAKE_CHARS } from "@/features/intake/schema";
@@ -160,6 +160,13 @@ export function IntakePanel({
           placeholder='e.g. "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."'
           className="w-full rounded-xl border border-[#dce5e1] bg-[#f8faf9] p-3 text-sm text-[#102820] placeholder:text-[#64748B] focus:border-[#126C5D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#126C5D]/20"
         />
+        <p className="mt-2 flex items-start gap-1.5 text-xs text-[#475569]">
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#126C5D] mt-0.5" aria-hidden="true" />
+          <span>
+            You only need to share approximate usage details. Please do not include API keys,
+            customer conversations, confidential system prompts or other sensitive information.
+          </span>
+        </p>
       </div>
 
       {errorMsg && (
