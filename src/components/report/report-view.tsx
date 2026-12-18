@@ -61,7 +61,7 @@ export function ReportView({
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
         {isSample && (
           <div className="mb-5 rounded-xl border border-[#b7e2ce] bg-[#ddf4e8] px-4 py-3 text-xs font-medium text-[#0d4f43]">
             Sample Report — Illustrative 2-line SaaS workload computed deterministically from

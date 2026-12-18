@@ -89,7 +89,7 @@ export function WorkloadLineCard({
         <div className="flex-1 min-w-[200px]">
           <label
             htmlFor={`workloads.${index}.name`}
-            className="block text-xs font-medium uppercase tracking-wide text-[#64748B] mb-1"
+            className="block text-xs font-medium uppercase tracking-wide text-[#475569] mb-1"
           >
             Workload #{index + 1} Label
           </label>
@@ -110,7 +110,7 @@ export function WorkloadLineCard({
 
         <div className="flex items-center gap-3">
           <div className="text-right">
-            <span className="block text-[11px] uppercase tracking-wide text-[#64748B]">
+            <span className="block text-[11px] uppercase tracking-wide text-[#475569]">
               Est. monthly volume
             </span>
             <span className="font-mono text-sm font-semibold text-[#102820]">
@@ -323,10 +323,11 @@ export function WorkloadLineCard({
             min={0}
             max={1}
             step={0.05}
+            aria-valuetext={`${Math.round((Number(line?.repeatedPrefixRatio) || 0) * 100)}%`}
             {...register(`workloads.${index}.repeatedPrefixRatio`, { valueAsNumber: true })}
             className="w-full accent-[#126C5D]"
           />
-          <p className="mt-1 flex items-start gap-1.5 text-xs text-[#64748B]">
+          <p className="mt-1 flex items-start gap-1.5 text-xs text-[#475569]">
             <HelpCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
               Share of input tokens that stay identical across requests (system prompt, few-shot
@@ -353,10 +354,11 @@ export function WorkloadLineCard({
             min={0}
             max={1}
             step={0.05}
+            aria-valuetext={`${Math.round((Number(line?.batchEligibleRatio) || 0) * 100)}%`}
             {...register(`workloads.${index}.batchEligibleRatio`, { valueAsNumber: true })}
             className="w-full accent-[#126C5D]"
           />
-          <p className="mt-1 flex items-start gap-1.5 text-xs text-[#64748B]">
+          <p className="mt-1 flex items-start gap-1.5 text-xs text-[#475569]">
             <HelpCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
               Share of requests that are non-real-time (nightly tagging, bulk summaries, evals)
@@ -401,7 +403,7 @@ export function WorkloadLineCard({
             })}
           </div>
         </div>
-        <p className="mt-1.5 text-xs text-[#64748B]">
+        <p className="mt-1.5 text-xs text-[#475569]">
           Defaults to 20% for chat and RAG (0% otherwise and for frontier lines). Simple prompts
           route to a smaller eligible model while complex ones stay on your current model.
         </p>

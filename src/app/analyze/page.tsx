@@ -21,7 +21,7 @@ export default function AnalyzePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
         <div className="mb-6">
           <h1 className="text-2xl font-bold tracking-tight text-[#102820] sm:text-3xl">
             Analyze your LLM workloads

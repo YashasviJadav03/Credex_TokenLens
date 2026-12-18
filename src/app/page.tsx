@@ -76,7 +76,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
+      <main id="main-content" className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
         {/* Hero */}
         <section className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ddf4e8] px-3 py-1 text-xs font-semibold text-[#0d4f43]">
@@ -213,6 +213,9 @@ export default function HomePage() {
             </Link>
             <Link href="/report/sample" className="hover:text-[#102820]">
               Sample Report
+            </Link>
+            <Link href="/privacy" className="hover:text-[#102820]">
+              Privacy
             </Link>
           </div>
         </div>
