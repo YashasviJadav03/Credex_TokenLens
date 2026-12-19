@@ -9,7 +9,6 @@ Rules:
 - The LLM ONLY extracts workloads from text. It never prices or recommends.
 - Strict Zod validation on every external input and LLM output.
 - NEVER invent prices, benchmarks, model names, quotes, test results or logs. Leave TODO(VERIFY).
-- Never touch git history. Never write BUILD_LOG, RETRO or CUSTOMER_CONVERSATIONS.
 - Do only the phase asked. First state plan, files, acceptance criteria and wait for my OK.
 - After coding run lint, typecheck, test, build and report real results, including failures.
 - End with: summary, files changed, tests run, risks, one conventional commit message.
