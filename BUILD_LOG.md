@@ -101,24 +101,24 @@
 
 ## Day 4 — 2026-12-19
 
-**Hours worked:** Approximately 2 hours 30 minutes (early UX commits `6d3310f`–`dd206b8` at 00:12, plus `b51026e` (14:31) to `f0d3310` (15:18) and live Vercel verification)
+**Hours worked:** Approximately 2 hours 30 minutes (late-night UX updates around 00:12, plus afternoon work from `b51026e` (14:31) to `f0d3310` (15:18) and deployment checks)
 
 **Shipped today:**
-- Shipped three feedback-driven UX improvements on `/analyze` and `/report/*`: a `"Where do I find these numbers?"` token usage guide in `workload-line-card.tsx` (`6d3310f`), a privacy notice below the AI intake box in `intake-panel.tsx` (`d212532`), and a `"Before switching models"` evaluation checklist on results pages (`dd206b8`).
-- Documented `CUSTOMER_CONVERSATIONS.md` (`b51026e`, `981d27b`).
-- Fixed a Vercel production build failure (`ERR_INVALID_URL` in `src/app/layout.tsx` when `NEXT_PUBLIC_APP_URL` held a `<app>` placeholder) by adding `getAppUrl()` in `src/lib/app-url.ts` and wiring it into `layout.tsx`, `robots.ts`, `sitemap.ts`, and `src/features/leads/service.ts` (`f0d3310`).
-- Added live deployment screenshots (`01-landing.png`, `02-analyze-single-line.png`, `03-analyze-multi-line.png`, `04-analyze-calculate.png`) under `public/screenshots/` and updated `README.md` with the live Vercel URL (`https://credex-token-lens.vercel.app/`).
-- Verified `npm run lint`, `npm run typecheck`, `npm run test` (10 files, 49 tests passed), and `npm run build` (16 routes, 0 errors, tested with placeholder `NEXT_PUBLIC_APP_URL`).
+- Added three user-experience improvements based on feedback: a short guide near the token inputs explaining where to find usage numbers, a privacy note below the plain-English intake box, and a "Before switching models" checklist on the results page.
+- Updated `CUSTOMER_CONVERSATIONS.md` with clearer notes, implementation details, and quotes.
+- Fixed a Vercel production build failure caused by a placeholder URL in the environment settings by adding a safe fallback helper for the public app URL across metadata, sitemap, robots, and email links.
+- Added four screenshots of the live landing and workload editor pages and updated `README.md` with the deployed Vercel URL.
+- Re-ran linting, typechecking, all 49 unit and property tests, and the production build locally to confirm everything passes cleanly.
 
 **Learned:**
-- Next.js `metadataBase: new URL(...)` evaluates during static page collection (`/_not-found`), so unvalidated placeholder env vars like `https://<app>.vercel.app` fail the entire production build unless guarded by a fallback helper.
-- Checked live `/analyze` screenshots and noticed `AI_INTAKE_ENABLED` or env configuration needs to be verified on Vercel so the plain-English intake panel is visible in production.
+- Learned that Next.js evaluates metadata URLs during the static build step, so even a placeholder environment variable in Vercel can break the whole build if it is not validated first.
+- Checking the live `/analyze` page in a real browser quickly caught that the AI intake box was hidden in production, reminding me how important it is to verify environment flags on the live deployment rather than assuming local settings match.
 
 **Stuck on:**
-- Need to verify the latest `f0d3310` deployment on Vercel, update `NEXT_PUBLIC_APP_URL` in Vercel Project Settings to `https://credex-token-lens.vercel.app`, and confirm `AI_INTAKE_ENABLED` + LLM/Redis keys are set.
-- Still need a `/report/sample` screenshot, Lighthouse Mobile scores for `/`, `/analyze`, and `/report/sample`, and a ~2-minute demo video link in `README.md`.
+- Still need to confirm the latest Vercel deployment passes after updating the environment variables (`NEXT_PUBLIC_APP_URL` and AI intake flags).
+- Still need to capture a screenshot of the results page, run Lighthouse mobile checks on the live site, and record the short demo video.
 
 **Tomorrow:**
-- Run Lighthouse Mobile audits on the live Vercel URL and fix any performance/accessibility findings below targets (85 / 90 / 90).
-- Verify live `POST /api/reports` and `POST /api/leads` email delivery in incognito on Vercel.
-- Capture the `/report/sample` screenshot, record the demo video, and finish Day 5–6 `BUILD_LOG.md` entries.
+- Verify the live Vercel deployment end to end, including AI intake, saving a report, and sending a report email in incognito.
+- Run Lighthouse mobile audits on the landing page, workload editor, and sample report, and fix any issues that show up.
+- Capture the remaining results screenshot, record the demo video, and finish the final documentation and build log entries.
