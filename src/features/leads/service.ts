@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { getAppUrl } from "@/lib/app-url";
 import { sendResendReportEmail, type ReportEmailSender } from "@/lib/email";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import type { LeadRequest } from "./schema";
@@ -47,11 +48,7 @@ export async function captureLeadAndSendEmail(
       message: string;
     }
 > {
-  const appUrl = (
-    deps.appUrl ??
-    process.env.NEXT_PUBLIC_APP_URL ??
-    "https://tokenlens.vercel.app"
-  ).replace(/\/$/, "");
+  const appUrl = getAppUrl(deps.appUrl);
   const reportUrl = input.reportId
     ? `${appUrl}/report/${input.reportId}`
     : `${appUrl}/report/sample`;

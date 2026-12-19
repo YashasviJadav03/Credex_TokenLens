@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { getAppUrl } from "@/lib/app-url";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,9 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://tokenlens.vercel.app",
-  ),
+  metadataBase: new URL(getAppUrl()),
   title: "TokenLens by Meterline",
   description:
     "Free LLM cost audit and optimization web app. Compare model downgrades, routing, prompt caching, and batch pricing.",

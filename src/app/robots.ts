@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
+import { getAppUrl } from "@/lib/app-url";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_APP_URL ?? "https://tokenlens.vercel.app"
-  ).replace(/\/$/, "");
+  const baseUrl = getAppUrl();
 
   return {
     rules: {

@@ -40,7 +40,7 @@ required by a cost optimization tool. This made me realize
 that the input process is just as important as the accuracy
 of the final report.
 
-### Proposed Change in TokenLens
+### What Changed in TokenLens
 
 Add a "Where do I find these numbers?" guide to the workload
 editor, explaining how users can find their request counts
@@ -98,7 +98,7 @@ immediately switch models based on its recommendations.
 The tool should help users make better decisions instead
 of making decisions for them.
 
-### Proposed Change in TokenLens
+### What Changed in TokenLens
 
 Add a "Before switching models" checklist to the results
 page, helping users evaluate response quality, latency,
@@ -159,7 +159,7 @@ potentially reduce their expenses. Communicating what
 information is required is therefore important for
 building user trust.
 
-### Proposed Change in TokenLens
+### What Changed in TokenLens
 
 Add a short privacy note below the AI workload description
 field, explaining that users only need to provide

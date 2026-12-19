@@ -2,12 +2,20 @@
 
 TokenLens is a free LLM cost audit and optimization web app built for engineering leads and founding engineers at AI-powered startups. Describe your workloads in plain English or via the multi-line editor, and TokenLens deterministically calculates model downgrade, routing, prompt caching, and batch savings across 24 verified models and 6 providers—without requiring API keys or signup.
 
-- **Live Deployed URL:** `TODO(VERIFY)` *(add your Vercel URL after verifying in incognito)*
+- **Live Deployed URL:** [https://credex-token-lens.vercel.app/](https://credex-token-lens.vercel.app/)
 - **Demo Video (~2 min):** `TODO(VERIFY)` *(add Loom/YouTube link after recording)*
 
 ## Screenshots
 
-- `TODO(VERIFY)`: Add 3+ screenshots under `public/screenshots/` (Landing `/`, Intake & Review `/analyze`, and Results `/report/sample`) and link them here.
+1. **Landing Page (`/`):**
+   ![Landing Page](public/screenshots/01-landing.png)
+2. **Workload Editor — Single Line (`/analyze`):**
+   ![Analyze Single Line](public/screenshots/02-analyze-single-line.png)
+3. **Workload Editor — Multi-Line Volume (`/analyze`):**
+   ![Analyze Multi-Line](public/screenshots/03-analyze-multi-line.png)
+4. **Workload Editor — Calculate Savings (`/analyze`):**
+   ![Analyze Calculate](public/screenshots/04-analyze-calculate.png)
+- *Note: Add a `/report/sample` results screenshot here once captured.*
 
 ## Quick Start
 
