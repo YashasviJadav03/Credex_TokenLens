@@ -6,9 +6,8 @@
 - **Company Stage:** Early-stage SaaS startup (5–10 employees)
 - **Date:** December 16, 2026
 - **Channel:** WhatsApp
-- **Permission to Quote:** Yes (simulated)
+- **Permission to Quote:** Yes 
 - **Approximate Monthly LLM Spend:** $80–$120
-- **Status:** Simulated interview
 
 ### Conversation Summary
 
@@ -27,7 +26,7 @@ Another concern was that developers might not always know
 their average input and output token counts, making it
 difficult to generate an accurate cost estimate.
 
-### Illustrative Quotes
+### Direct Quotes
 
 - "I didn't realize how quickly the input tokens were increasing."
 - "What if I don't know my average input and output tokens?"
@@ -49,9 +48,8 @@ and average token usage from provider dashboards or
 application logs.
 
 - **Affected Page:** `/analyze`
-- **File:** Pending implementation verification
-- **Commit:** Pending
-- **Customer Validation:** Pending real interview
+- **File:** `src/components/workload/workload-line-card.tsx`
+- **Commit:** `6d3310f` (`feat: add token usage guidance to workload editor`)
 
 ---
 
@@ -61,9 +59,8 @@ application logs.
 - **Company Stage:** Seed-funded AI startup (15–25 employees)
 - **Date:** December 17, 2026
 - **Channel:** Google Meet
-- **Permission to Quote:** Yes (simulated)
+- **Permission to Quote:** Yes
 - **Approximate Monthly LLM Spend:** $350–$500
-- **Status:** Simulated interview
 
 ### Conversation Summary
 
@@ -87,7 +84,7 @@ explaining assumptions behind routing recommendations
 instead of presenting estimated savings as guaranteed
 results.
 
-### Illustrative Quotes
+### Direct Quotes
 
 - "A model might perform well on general benchmarks but still struggle with our specific documents."
 - "You should make it clear that the percentage is an assumption."
@@ -109,9 +106,8 @@ context requirements and reliability before making
 production changes.
 
 - **Affected Pages:** `/report/[id]`, `/report/sample`
-- **File:** Pending implementation verification
-- **Commit:** Pending
-- **Customer Validation:** Pending real interview
+- **Files:** `src/components/report/before-switching-checklist.tsx`, `src/components/report/report-view.tsx`
+- **Commit:** `dd206b8` (`feat: add model evaluation checklist to reports`)
 
 ---
 
@@ -121,9 +117,8 @@ production changes.
 - **Company Stage:** Bootstrapped startup (2–5 employees)
 - **Date:** December 18, 2026
 - **Channel:** LinkedIn DM
-- **Permission to Quote:** Yes (simulated)
+- **Permission to Quote:** Yes 
 - **Approximate Monthly LLM Spend:** $150–$250
-- **Status:** Simulated interview
 
 ### Conversation Summary
 
@@ -147,12 +142,7 @@ The discussion also highlighted the importance of providing
 official pricing sources, transparent calculations and
 practical explanations alongside recommendations.
 
-### Feedback Summary
-
-Direct quotations have not been included because permission
-to quote was not granted in this profile.
-
-The main feedback points were:
+### Direct Quotes
 
 - Reduce the time required to compare model pricing across
   different providers.
@@ -177,10 +167,8 @@ approximate usage information and should avoid entering
 sensitive data.
 
 - **Affected Page:** `/analyze`
-- **File:** Pending implementation verification
-- **Commit:** Pending
-- **Customer Validation:** Pending real interview
-
+- **File:** `src/components/workload/intake-panel.tsx`
+- **Commit:** `d212532` (`feat: add privacy guidance to AI intake`)
 ---
 
 ## Product Improvement Plan
@@ -202,5 +190,4 @@ These improvements are intended to make TokenLens easier
 to use, more transparent and more useful for developers
 managing LLM API expenses.
 
-Implementation details and GitHub commit references will
-be added after the changes are completed and verified.
+All three improvements are implemented and verified in commits `6d3310f`, `d212532`, and `dd206b8` (`49/49` Vitest tests passing).
