@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Plus, RotateCcw, Sparkles, Upload } from "lucide-react";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
@@ -15,8 +16,18 @@ import {
 } from "@/features/optimizer/workload-schema";
 import { createBlankWorkload, useWorkloadStore } from "@/stores/workload-store";
 import { IntakePanel, type PendingReviewLine } from "./intake-panel";
-import { TempResultsPreview } from "./temp-results-preview";
 import { WorkloadLineCard } from "./workload-line-card";
+
+const TempResultsPreview = dynamic(
+  () => import("./temp-results-preview").then((m) => m.TempResultsPreview),
+  {
+    loading: () => (
+      <div className="mt-8 rounded-2xl border border-[#dce5e1] bg-white p-6 text-xs text-[#475569]">
+        Loading optimization preview…
+      </div>
+    ),
+  },
+);
 
 interface AnalyzeClientProps {
   aiIntakeEnabled?: boolean;

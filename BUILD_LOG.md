@@ -141,22 +141,24 @@
 
 ## Day 6 — 2026-12-21
 
-**Hours worked:** Approximately 3 hours (consistency audit, Supabase & Vercel live setup, and verification from 11:57 to 15:05)
+**Hours worked:** Approximately 6 hours 30 minutes (final audit, redesign, bonus features, and live Vercel/Supabase/Upstash/Gemini setup from 11:57 to 18:25)
 
 **Shipped today:**
 - Removed the two deprecated Mistral models (`mistral-medium-3-5` and `mistral-large-2512`) that relied on third-party trackers, bringing the catalog to 22 models sourced strictly from official provider pricing pages, and updated `PRICING_SOURCES.md`, `MODEL_TIERS.md`, `README.md`, `TESTS.md`, and landing page counts.
 - Added promotional end-date notices (`Dec 31, 2026` for `gemini-3.8-flash` and `Jan 11/12, 2027` for Gemini 4 implicit cache write fees) to the report view.
 - Fixed count and wording inconsistencies across `TESTS.md`, `README.md`, `DEVLOG.md`, `LANDING_COPY.md`, `ARCHITECTURE.md`, `PROMPTS.md`, `CUSTOMER_CONVERSATIONS.md`, `UNIT_ECONOMICS.md`, `GTM.md`, `RETRO.md`, and `BUILD_LOG.md`.
-- Added a `NEXT_PUBLIC_SUPABASE_URL` fallback and URL validation to the server Supabase client, ran the database migration in Supabase, configured `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel, and verified saving and loading a live `/report/[id]` page in production.
-- Tested lead capture on a live saved report and confirmed the lead saves in Supabase with the graceful fallback message when Resend credentials are not yet set.
-- Attempted `npx tsx tests/evals/run-intake-eval.ts` locally (`ECONNREFUSED` without a running server/API keys) and recorded the exact status in `PROMPTS.md`.
+- Redesigned the landing page (interactive hero audit preview, provider logos, visual request journey), `/analyze` workspace (2-column layout with sticky live Cost Overview, collapsible cards, token distribution bar, duplicate action), and `/report/*` results page (dark-graphite KPI hero with Monthly/Annual toggle, cost waterfall chart, downloadable summary, and What-If Scenario Simulator).
+- Fixed a form-submission and stale-`localStorage` issue on `/analyze` so **Calculate savings** surfaces field errors cleanly and migrates retired model IDs automatically.
+- Added three bonus features: OpenAI/Anthropic usage CSV import (with filename confirmation banner and 3 unit tests, bringing Vitest to 52 tests), an embeddable `<script>` widget (`/embed` + `public/embed.js`), and `LAUNCH_POST.md`.
+- Configured Supabase Postgres (migration + `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY`), Upstash Redis (`UPSTASH_REDIS_REST_*`), Gemini (`gemini-3.5-flash-lite`), and Resend in Vercel Production, and verified live AI extraction, CSV import, and report saving on `credex-token-lens.vercel.app`.
 
 **Learned:**
-- Cross-checking every root Markdown file against the actual code and test output caught subtle drift (such as `47` vs `49` tests and tracker-sourced deprecated models) that an automated reviewer would flag.
-- Adding environment variables in Vercel requires a fresh redeploy before serverless functions pick them up, and Resend's `onboarding@resend.dev` sandbox sender only delivers to the Resend account's own email unless a custom domain is verified.
+- Cross-checking every root Markdown file against the actual code and test output caught subtle drift (such as `47` vs `52` tests and tracker-sourced deprecated models) that an automated reviewer would flag.
+- Free-tier Gemini API keys serve specific model IDs (`gemini-3.5-flash-lite` worked while `gemini-2.5-flash` returned `404`), and Vercel Preview-only variables are not visible to the live Production URL unless explicitly enabled for Production.
 
 **Stuck on:**
-- Still need to add `RESEND_API_KEY` + `RESEND_FROM_EMAIL` (and AI intake keys if enabling live extraction) in Vercel, capture the `/report/sample` screenshot, run Mobile Lighthouse checks, and record the ~2-minute demo video.
+- Needed to turn off Vercel Deployment Protection so reviewers can open the live URL in incognito without a Vercel login prompt.
+- Final manual steps: run Mobile Lighthouse checks and record the ~2-minute demo video link for `README.md`.
 
 **Tomorrow:**
-- Final submission wrap-up: verify live email delivery to my Resend account email, finish screenshots and demo video, and submit.
+- Final submission wrap-up complete on Day 6.

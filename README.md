@@ -33,7 +33,7 @@ npm run dev
 ```bash
 npm run lint        # ESLint
 npm run typecheck   # TypeScript strict check
-npm run test        # 49 Vitest unit, integration & fast-check property tests
+npm run test        # 52 Vitest unit, integration & fast-check property tests
 npm run build       # Production build
 npm run test:e2e    # Playwright E2E journeys (after: npx playwright install chromium)
 ```

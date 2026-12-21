@@ -1,4 +1,5 @@
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import { MODEL_CATALOG } from "@/data/catalog";
 import { LeverChart } from "@/components/charts/lever-chart";
@@ -8,7 +9,17 @@ import { BeforeSwitchingChecklist } from "./before-switching-checklist";
 import { CopyLinkButton } from "./copy-link-button";
 import { LeadCaptureCard } from "./lead-capture-card";
 import { ReportHeroKpis } from "./report-hero-kpis";
-import { ScenarioSimulator } from "./scenario-simulator";
+
+const ScenarioSimulator = dynamic(
+  () => import("./scenario-simulator").then((m) => m.ScenarioSimulator),
+  {
+    loading: () => (
+      <div className="mt-8 h-[280px] rounded-2xl border border-[#dce5e1] bg-white p-6 text-xs text-[#475569]">
+        Loading interactive What-If simulator…
+      </div>
+    ),
+  },
+);
 
 function formatUsd(microDollars: number): string {
   return `$${(microDollars / 1_000_000).toLocaleString("en-US", {
