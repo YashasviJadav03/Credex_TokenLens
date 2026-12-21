@@ -12,6 +12,7 @@ import {
   Timer,
 } from "lucide-react";
 import { HeroAuditPreview } from "@/components/landing/hero-audit-preview";
+import { ProviderLogo } from "@/components/landing/provider-logo";
 
 const PROVIDERS = [
   "OpenAI",
@@ -155,9 +156,10 @@ export default function HomePage() {
             {PROVIDERS.map((name) => (
               <li
                 key={name}
-                className="rounded-lg border border-[#dce5e1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#102820]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#dce5e1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#102820]"
               >
-                {name}
+                <ProviderLogo name={name} />
+                <span>{name}</span>
               </li>
             ))}
           </ul>
