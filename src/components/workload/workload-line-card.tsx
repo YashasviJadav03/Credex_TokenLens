@@ -1,6 +1,20 @@
 "use client";
 
-import { HelpCircle, Trash2 } from "lucide-react";
+import { useState } from "react";
+import {
+  Bot,
+  ChevronDown,
+  ChevronUp,
+  Code2,
+  Copy,
+  FileText,
+  HelpCircle,
+  MessageSquare,
+  Search,
+  SlidersHorizontal,
+  Tag,
+  Trash2,
+} from "lucide-react";
 import type { Control, FieldErrors, UseFormRegister, UseFormSetValue } from "react-hook-form";
 import { useWatch } from "react-hook-form";
 import { MODEL_CATALOG } from "@/data/catalog";
@@ -14,6 +28,7 @@ interface WorkloadLineCardProps {
   index: number;
   canRemove: boolean;
   onRemove: () => void;
+  onDuplicate?: () => void;
   control: Control<WorkloadFormValues>;
   register: UseFormRegister<WorkloadFormValues>;
   setValue: UseFormSetValue<WorkloadFormValues>;
@@ -43,15 +58,35 @@ const ROUTING_PRESETS = [
   { value: 0.4, label: "40%" },
 ] as const;
 
+function TaskIcon({ taskType }: { taskType?: string }) {
+  switch (taskType) {
+    case "classification_extraction":
+      return <Tag className="h-4 w-4 text-[#126C5D]" aria-hidden="true" />;
+    case "summarisation":
+      return <FileText className="h-4 w-4 text-[#126C5D]" aria-hidden="true" />;
+    case "code_generation":
+      return <Code2 className="h-4 w-4 text-[#126C5D]" aria-hidden="true" />;
+    case "rag_qa":
+      return <Search className="h-4 w-4 text-[#126C5D]" aria-hidden="true" />;
+    case "agentic":
+      return <Bot className="h-4 w-4 text-[#126C5D]" aria-hidden="true" />;
+    default:
+      return <MessageSquare className="h-4 w-4 text-[#126C5D]" aria-hidden="true" />;
+  }
+}
+
 export function WorkloadLineCard({
   index,
   canRemove,
   onRemove,
+  onDuplicate,
   control,
   register,
   setValue,
   errors,
 }: WorkloadLineCardProps) {
+  const [collapsed, setCollapsed] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(true);
   const line = useWatch({ control, name: `workloads.${index}` });
   const providerModels = MODEL_CATALOG.models.filter(
     (m) => m.provider === (line?.providerId ?? "openai"),
@@ -60,6 +95,14 @@ export function WorkloadLineCard({
   const monthlyRequests = Number(line?.monthlyRequests) || 0;
   const inputTokens = Number(line?.inputTokens) || 0;
   const outputTokens = Number(line?.outputTokens) || 0;
+  const repeatedRatio = Math.min(1, Math.max(0, Number(line?.repeatedPrefixRatio) || 0));
+  const totalReqTokens = Math.max(1, inputTokens + outputTokens);
+  const cachedInputPct = Math.round(((inputTokens * repeatedRatio) / totalReqTokens) * 100);
+  const freshInputPct = Math.max(
+    0,
+    Math.round(((inputTokens * (1 - repeatedRatio)) / totalReqTokens) * 100),
+  );
+  const outputPct = Math.max(0, 100 - cachedInputPct - freshInputPct);
   const liveMonthlyTokens = monthlyRequests * (inputTokens + outputTokens);
 
   const handleProviderChange = (nextProvider: ProviderId) => {
@@ -83,33 +126,38 @@ export function WorkloadLineCard({
   return (
     <section
       aria-label={`Workload line ${index + 1}`}
-      className="rounded-xl border border-[#dce5e1] bg-white p-4 sm:p-6 shadow-xs"
+      className="rounded-2xl border border-[#dce5e1] bg-white p-4 sm:p-6 shadow-xs"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eef3f1] pb-3 mb-4">
-        <div className="flex-1 min-w-[200px]">
-          <label
-            htmlFor={`workloads.${index}.name`}
-            className="block text-xs font-medium uppercase tracking-wide text-[#475569] mb-1"
-          >
-            Workload #{index + 1} Label
-          </label>
-          <input
-            id={`workloads.${index}.name`}
-            type="text"
-            {...register(`workloads.${index}.name`)}
-            aria-invalid={Boolean(errors?.name)}
-            className="w-full rounded-lg border border-[#dce5e1] bg-[#f8faf9] px-3 py-2 text-sm font-medium text-[#102820] focus:border-[#126C5D] focus:outline-none focus:ring-2 focus:ring-[#126C5D]/20"
-            placeholder="e.g. Support chat bot"
-          />
-          {errors?.name && (
-            <p role="alert" className="mt-1 text-xs text-red-700">
-              {errors.name.message}
-            </p>
-          )}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eef3f1] pb-3">
+        <div className="flex items-start gap-2.5 flex-1 min-w-[200px]">
+          <div className="mt-6 rounded-lg bg-[#ddf4e8] p-2 shrink-0">
+            <TaskIcon taskType={line?.taskType} />
+          </div>
+          <div className="flex-1">
+            <label
+              htmlFor={`workloads.${index}.name`}
+              className="block text-xs font-medium uppercase tracking-wide text-[#475569] mb-1"
+            >
+              Workload #{index + 1} Label
+            </label>
+            <input
+              id={`workloads.${index}.name`}
+              type="text"
+              {...register(`workloads.${index}.name`)}
+              aria-invalid={Boolean(errors?.name)}
+              className="w-full rounded-lg border border-[#dce5e1] bg-[#f7f8f3] px-3 py-2 text-sm font-medium text-[#102820] focus:border-[#126C5D] focus:outline-none focus:ring-2 focus:ring-[#126C5D]/20"
+              placeholder="e.g. Support chat bot"
+            />
+            {errors?.name && (
+              <p role="alert" className="mt-1 text-xs text-red-700">
+                {errors.name.message}
+              </p>
+            )}
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="text-right">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="text-right mr-1">
             <span className="block text-[11px] uppercase tracking-wide text-[#475569]">
               Est. monthly volume
             </span>
@@ -117,6 +165,17 @@ export function WorkloadLineCard({
               {liveMonthlyTokens.toLocaleString("en-US")} tokens
             </span>
           </div>
+          {onDuplicate && (
+            <button
+              type="button"
+              onClick={onDuplicate}
+              aria-label={`Duplicate workload ${index + 1}`}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#dce5e1] px-2.5 py-2 text-xs font-medium text-[#475569] hover:bg-[#eef3f1] hover:text-[#102820] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#126C5D]"
+            >
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">Duplicate</span>
+            </button>
+          )}
           {canRemove && (
             <button
               type="button"
@@ -128,9 +187,40 @@ export function WorkloadLineCard({
               <span className="sr-only sm:not-sr-only">Remove</span>
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => setCollapsed((v) => !v)}
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? `Expand workload ${index + 1}` : `Collapse workload ${index + 1}`}
+            className="inline-flex items-center rounded-lg border border-[#dce5e1] p-2 text-[#475569] hover:bg-[#eef3f1] hover:text-[#102820] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#126C5D]"
+          >
+            {collapsed ? (
+              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ChevronUp className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
 
+      {collapsed && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+          <span>
+            <strong className="text-[#102820]">{line?.modelId}</strong> ·{" "}
+            {monthlyRequests.toLocaleString("en-US")} req/mo · {inputTokens} in / {outputTokens}{" "}
+            out
+          </span>
+          <button
+            type="button"
+            onClick={() => setCollapsed(false)}
+            className="font-medium text-[#126C5D] hover:underline"
+          >
+            Edit fields
+          </button>
+        </div>
+      )}
+
+      <div className={collapsed ? "hidden" : "mt-4"}>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label
@@ -328,7 +418,49 @@ export function WorkloadLineCard({
         </ul>
       </details>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {/* Automatic token distribution bar */}
+      <div className="mt-4 rounded-xl border border-[#eef3f1] bg-[#f7f8f3] p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569] mb-1.5">
+          <span className="font-medium text-[#102820]">Per-request token distribution</span>
+          <span className="font-mono">
+            Fresh input {freshInputPct}% · Repeated prefix {cachedInputPct}% · Output {outputPct}%
+          </span>
+        </div>
+        <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#dce5e1]">
+          <div
+            className="bg-[#102820] transition-all"
+            style={{ width: `${freshInputPct}%` }}
+            title={`Fresh input ${freshInputPct}%`}
+          />
+          <div
+            className="bg-[#126C5D] transition-all"
+            style={{ width: `${cachedInputPct}%` }}
+            title={`Repeated prefix ${cachedInputPct}%`}
+          />
+          <div
+            className="bg-[#68BFA9] transition-all"
+            style={{ width: `${outputPct}%` }}
+            title={`Output ${outputPct}%`}
+          />
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <button
+          type="button"
+          onClick={() => setShowAdvanced((v) => !v)}
+          aria-expanded={showAdvanced}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#126C5D] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#126C5D] rounded"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+          {showAdvanced
+            ? "Hide caching, batch & routing settings"
+            : "Show caching, batch & routing settings"}
+        </button>
+      </div>
+
+      <div className={showAdvanced ? "mt-3 space-y-4" : "hidden"}>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-lg border border-[#eef3f1] bg-[#f8faf9] p-3">
           <div className="flex items-center justify-between gap-2 mb-1">
             <label
@@ -431,6 +563,8 @@ export function WorkloadLineCard({
           Defaults to 20% for chat and RAG (0% otherwise and for frontier lines). Simple prompts
           route to a smaller eligible model while complex ones stay on your current model.
         </p>
+      </div>
+      </div>
       </div>
     </section>
   );

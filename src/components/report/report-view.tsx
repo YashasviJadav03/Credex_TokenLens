@@ -7,6 +7,8 @@ import { getSavingsBand } from "@/features/reports/savings-bands";
 import { BeforeSwitchingChecklist } from "./before-switching-checklist";
 import { CopyLinkButton } from "./copy-link-button";
 import { LeadCaptureCard } from "./lead-capture-card";
+import { ReportHeroKpis } from "./report-hero-kpis";
+import { ScenarioSimulator } from "./scenario-simulator";
 
 function formatUsd(microDollars: number): string {
   return `$${(microDollars / 1_000_000).toLocaleString("en-US", {
@@ -44,7 +46,7 @@ export function ReportView({
   const shareUrl = isSample ? "/report/sample" : `/report/${report.id}`;
 
   return (
-    <div className="min-h-screen bg-[#f8faf9] text-[#102820]">
+    <div className="min-h-screen bg-[#f7f8f3] text-[#102820]">
       <header className="border-b border-[#dce5e1] bg-white">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <Link href="/" className="font-semibold tracking-tight text-[#102820]">
@@ -81,56 +83,28 @@ export function ReportView({
         </div>
 
         {/* Headline KPIs */}
-        <section className="rounded-2xl border border-[#dce5e1] bg-white p-6 sm:p-8 shadow-xs">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#eef3f1] pb-4">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#126C5D]">
-                LLM Cost Audit Report
-              </span>
-              <h1 className="mt-1 text-2xl font-bold text-[#102820] sm:text-4xl">
-                {isAllEfficient
-                  ? "Your current stack is already efficient"
-                  : `You could save ${formatUsd(report.totalAnnualSavingsMicroDollars)} a year`}
-              </h1>
-            </div>
+        <ReportHeroKpis report={report} isAllEfficient={isAllEfficient} />
+
+        {/* Waterfall Chart + Lever Order + Hypothetical Meterline */}
+        <section className="mt-6 rounded-2xl border border-[#dce5e1] bg-white p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#eef3f1] pb-3">
+            <h2 className="text-base font-semibold text-[#102820]">
+              How your bill gets smaller
+            </h2>
             <span className="font-mono text-xs text-[#475569]">
               Catalog {report.catalogVersion} · checked {report.checkedAt}
             </span>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-[#eef3f1] bg-[#f8faf9] p-4">
-              <span className="text-xs text-[#475569]">Current monthly spend</span>
-              <p className="mt-1 font-mono text-2xl font-bold text-[#102820] sm:text-3xl">
-                {formatUsd(report.totalCurrentMonthlyMicroDollars)}
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#eef3f1] bg-[#f8faf9] p-4">
-              <span className="text-xs text-[#475569]">Optimized monthly spend</span>
-              <p className="mt-1 font-mono text-2xl font-bold text-[#126C5D] sm:text-3xl">
-                {formatUsd(report.totalOptimizedMonthlyMicroDollars)}
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#b7e2ce] bg-[#ddf4e8] p-4">
-              <span className="text-xs font-medium text-[#0d4f43]">
-                Estimated monthly savings
-              </span>
-              <p className="mt-1 font-mono text-2xl font-bold text-[#0d4f43] sm:text-3xl">
-                {formatUsd(report.totalMonthlySavingsMicroDollars)}
-                <span className="ml-1.5 text-sm font-medium">/mo</span>
-              </p>
-            </div>
-          </div>
-
-          {/* Lever chart + order explanation */}
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <h2 className="text-base font-semibold text-[#102820] mb-3">
-                Savings by optimization lever
-              </h2>
-              <LeverChart leverSavings={report.totalLeverSavings} />
+              <LeverChart
+                leverSavings={report.totalLeverSavings}
+                currentMonthlyMicroDollars={report.totalCurrentMonthlyMicroDollars}
+                optimizedMonthlyMicroDollars={report.totalOptimizedMonthlyMicroDollars}
+              />
             </div>
-            <div className="rounded-xl border border-[#eef3f1] bg-[#f8faf9] p-4 text-xs text-[#475569] space-y-2.5">
+            <div className="rounded-xl border border-[#eef3f1] bg-[#f7f8f3] p-4 text-xs text-[#475569] space-y-2.5">
               <h3 className="text-sm font-semibold text-[#102820]">
                 How levers apply (no double-counting)
               </h3>
@@ -151,7 +125,7 @@ export function ReportView({
           </div>
 
           {/* Separate Hypothetical Meterline Discount */}
-          <div className="mt-6 rounded-xl border border-dashed border-[#126C5D]/45 bg-[#f8faf9] p-4 text-xs text-[#102820]">
+          <div className="mt-6 rounded-xl border border-dashed border-[#126C5D]/45 bg-[#f7f8f3] p-4 text-xs text-[#102820]">
             <span className="font-semibold">
               Meterline Committed Capacity (Hypothetical, Illustrative Only):{" "}
             </span>
@@ -246,6 +220,9 @@ export function ReportView({
 
         {/* Before switching models checklist */}
         <BeforeSwitchingChecklist />
+
+        {/* What-If Scenario Simulator */}
+        <ScenarioSimulator lines={report.lines} />
 
         {/* Conditional Lead Capture / Conversion Flow (shown AFTER results) */}
         <LeadCaptureCard

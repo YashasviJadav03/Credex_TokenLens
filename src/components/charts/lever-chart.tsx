@@ -2,12 +2,13 @@
 
 import dynamic from "next/dynamic";
 import type { LeverSavings } from "@/features/optimizer/types";
+import type { LeverChartDatum } from "./lever-chart-inner";
 
 const LeverChartInner = dynamic(() => import("./lever-chart-inner"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[240px] items-center justify-center rounded-xl bg-[#f8faf9] text-xs text-[#475569]">
-      Loading savings chart…
+    <div className="flex h-[250px] items-center justify-center rounded-xl bg-[#f7f8f3] text-xs text-[#475569]">
+      Loading waterfall chart…
     </div>
   ),
 });
@@ -16,24 +17,59 @@ function toDollars(microDollars: number): number {
   return Number((microDollars / 1_000_000).toFixed(2));
 }
 
-export function LeverChart({ leverSavings }: { leverSavings: LeverSavings }) {
-  const data = [
-    { name: "Downgrade", dollars: toDollars(leverSavings.downgrade) },
-    { name: "Routing", dollars: toDollars(leverSavings.routing) },
-    { name: "Caching", dollars: toDollars(leverSavings.caching) },
-    { name: "Batch", dollars: toDollars(leverSavings.batch) },
+export function LeverChart({
+  leverSavings,
+  currentMonthlyMicroDollars,
+  optimizedMonthlyMicroDollars,
+}: {
+  leverSavings: LeverSavings;
+  currentMonthlyMicroDollars?: number;
+  optimizedMonthlyMicroDollars?: number;
+}) {
+  const downgrade = toDollars(leverSavings.downgrade);
+  const routing = toDollars(leverSavings.routing);
+  const caching = toDollars(leverSavings.caching);
+  const batch = toDollars(leverSavings.batch);
+  const totalSavings = Number((downgrade + routing + caching + batch).toFixed(2));
+
+  const baseline =
+    currentMonthlyMicroDollars !== undefined
+      ? toDollars(currentMonthlyMicroDollars)
+      : totalSavings;
+  const optimized =
+    optimizedMonthlyMicroDollars !== undefined
+      ? toDollars(optimizedMonthlyMicroDollars)
+      : Math.max(0, Number((baseline - totalSavings).toFixed(2)));
+
+  const afterDowngrade = Math.max(0, Number((baseline - downgrade).toFixed(2)));
+  const afterRouting = Math.max(0, Number((afterDowngrade - routing).toFixed(2)));
+  const afterCaching = Math.max(0, Number((afterRouting - caching).toFixed(2)));
+  const afterBatch = Math.max(0, Number((afterCaching - batch).toFixed(2)));
+
+  const waterfallData: LeverChartDatum[] = [
+    { name: "Current", base: 0, delta: baseline, displayDollars: baseline, kind: "baseline" },
+    { name: "Downgrade", base: afterDowngrade, delta: downgrade, displayDollars: downgrade, kind: "saving" },
+    { name: "Routing", base: afterRouting, delta: routing, displayDollars: routing, kind: "saving" },
+    { name: "Caching", base: afterCaching, delta: caching, displayDollars: caching, kind: "saving" },
+    { name: "Batch", base: afterBatch, delta: batch, displayDollars: batch, kind: "saving" },
+    { name: "Optimized", base: 0, delta: optimized, displayDollars: optimized, kind: "optimized" },
   ];
 
-  const total = data.reduce((sum, item) => sum + item.dollars, 0);
+  const tableRows = [
+    { name: "Model downgrade", dollars: downgrade },
+    { name: "Request routing", dollars: routing },
+    { name: "Prompt caching", dollars: caching },
+    { name: "Batch pricing", dollars: batch },
+  ];
 
   return (
     <div>
       <div
-        className="h-[250px] w-full rounded-xl border border-[#eef3f1] bg-[#f8faf9] p-3"
+        className="h-[264px] w-full rounded-xl border border-[#eef3f1] bg-[#f7f8f3] p-3"
         role="img"
-        aria-label={`Monthly savings by optimization lever: Downgrade $${data[0].dollars}, Routing $${data[1].dollars}, Caching $${data[2].dollars}, Batch $${data[3].dollars}.`}
+        aria-label={`Cost waterfall from $${baseline} current to $${optimized} optimized: Downgrade -$${downgrade}, Routing -$${routing}, Caching -$${caching}, Batch -$${batch}.`}
       >
-        <LeverChartInner data={data} />
+        <LeverChartInner data={waterfallData} />
       </div>
 
       {/* Accessible text table alternative */}
@@ -50,7 +86,7 @@ export function LeverChart({ leverSavings }: { leverSavings: LeverSavings }) {
             </tr>
           </thead>
           <tbody>
-            {data.map((row) => (
+            {tableRows.map((row) => (
               <tr key={row.name} className="border-b border-[#eef3f1]">
                 <td className="py-2 pr-3 font-medium">{row.name}</td>
                 <td className="py-2 pr-3 text-right font-mono">
@@ -60,7 +96,7 @@ export function LeverChart({ leverSavings }: { leverSavings: LeverSavings }) {
                   })}
                 </td>
                 <td className="py-2 text-right font-mono text-[#475569]">
-                  {total > 0 ? `${Math.round((row.dollars / total) * 100)}%` : "0%"}
+                  {totalSavings > 0 ? `${Math.round((row.dollars / totalSavings) * 100)}%` : "0%"}
                 </td>
               </tr>
             ))}

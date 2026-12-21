@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, Plus, RotateCcw } from "lucide-react";
+import { Check, Plus, RotateCcw, Sparkles } from "lucide-react";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
+import { SAMPLE_WORKLOADS } from "@/data/sample-report";
 import type { ExtractedWorkload } from "@/features/intake/schema";
 import { optimizeReport } from "@/features/optimizer/engine";
 import type { OptimizationReport } from "@/features/optimizer/types";
@@ -91,6 +92,23 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
     [reviewMeta],
   );
 
+  const livePreviewReport = useMemo(() => {
+    if (!watchedWorkloads || watchedWorkloads.length === 0) return null;
+    const parsed = WorkloadListSchema.safeParse({ workloads: watchedWorkloads });
+    if (!parsed.success) return null;
+    try {
+      return optimizeReport(parsed.data.workloads);
+    } catch {
+      return null;
+    }
+  }, [watchedWorkloads]);
+
+  const fmtUsd = (microDollars: number) =>
+    `$${(microDollars / 1_000_000).toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })}`;
+
   const handleApplyExtracted = (lines: PendingReviewLine[]) => {
     const nextWorkloads = lines.map((l) => l.workload);
     const nextMeta: typeof reviewMeta = {};
@@ -156,7 +174,23 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
+      {/* Workspace stepper & local draft badge */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dce5e1] bg-white px-4 py-2.5 text-xs">
+        <ol className="flex items-center gap-2 font-medium text-[#475569]">
+          <li className="text-[#126C5D] font-semibold">1. Describe</li>
+          <li aria-hidden="true">/</li>
+          <li className="text-[#102820] font-semibold">2. Configure</li>
+          <li aria-hidden="true">/</li>
+          <li className={report ? "text-[#126C5D] font-semibold" : ""}>3. Results</li>
+        </ol>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ddf4e8] px-2.5 py-0.5 text-[11px] font-medium text-[#0d4f43]">
+          Draft saved locally
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8 space-y-5">
       {aiIntakeEnabled && (
         <IntakePanel
           onApplyExtracted={handleApplyExtracted}
@@ -169,7 +203,7 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
       {unconfirmedCount > 0 && (
         <div
           role="status"
-          className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950"
         >
           <span>
             <strong>Review required:</strong> {unconfirmedCount} AI-extracted workload line
@@ -188,7 +222,7 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
       )}
 
       <div ref={manualSectionRef}>
-        <form onSubmit={onCalculate} noValidate className="space-y-5">
+        <form id="workload-audit-form" onSubmit={onCalculate} noValidate className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dce5e1] bg-white px-4 py-3">
             <div>
               <span className="text-xs uppercase tracking-wide text-[#475569]">
@@ -198,7 +232,20 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
                 {totalMonthlyTokens.toLocaleString("en-US")} tokens / month
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setWorkloads(SAMPLE_WORKLOADS);
+                  reset({ workloads: SAMPLE_WORKLOADS });
+                  setReviewMeta({});
+                  setReport(null);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#dce5e1] bg-white px-3 py-2 text-xs font-medium text-[#102820] hover:bg-[#eef3f1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#126C5D]"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#126C5D]" aria-hidden="true" />
+                Load sample
+              </button>
               <button
                 type="button"
                 onClick={handleReset}
@@ -275,6 +322,16 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
                     index={index}
                     canRemove={fields.length > 1}
                     onRemove={() => remove(index)}
+                    onDuplicate={
+                      fields.length < 10 && watchedWorkloads?.[index]
+                        ? () =>
+                            append({
+                              ...watchedWorkloads[index],
+                              id: `w-${Date.now()}-${fields.length + 1}`,
+                              name: `${watchedWorkloads[index].name} (copy)`,
+                            })
+                        : undefined
+                    }
                     control={control}
                     register={register}
                     setValue={setValue}
@@ -294,11 +351,11 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
             </p>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 lg:hidden">
             <p className="text-xs text-[#475569]">
               {unconfirmedCount > 0
                 ? "Confirm inferred and missing fields above to enable Calculate."
-                : "Deterministic calculation using verified catalog prices. Your inputs persist locally in your browser."}
+                : "Deterministic calculation using verified catalog prices."}
             </p>
             <button
               type="submit"
@@ -309,6 +366,72 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
             </button>
           </div>
         </form>
+      </div>
+        </div>
+
+        {/* Sticky Cost Overview (35% desktop) */}
+        <aside
+          aria-label="Live cost overview"
+          className="lg:col-span-4 lg:sticky lg:top-6 rounded-2xl border border-[#1d4235] bg-[#102820] p-5 text-white shadow-sm space-y-4"
+        >
+          <div className="border-b border-white/10 pb-3">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#BDF887]">
+              Cost Overview
+            </span>
+            <p className="mt-0.5 text-xs text-white/75">
+              Updates live from your configured workloads
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+              <span className="block text-[11px] text-white/70">Monthly tokens</span>
+              <span className="mt-0.5 block font-mono text-lg font-semibold text-white">
+                {totalMonthlyTokens.toLocaleString("en-US")}
+              </span>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+              <span className="block text-[11px] text-white/70">Current monthly spend</span>
+              <span className="mt-0.5 block font-mono text-lg font-semibold text-white">
+                {livePreviewReport
+                  ? fmtUsd(livePreviewReport.totalCurrentMonthlyMicroDollars)
+                  : "—"}
+              </span>
+            </div>
+
+            <div className="rounded-xl border border-[#BDF887]/35 bg-[#126C5D]/40 p-3">
+              <span className="block text-[11px] text-[#BDF887]">
+                Estimated monthly savings
+              </span>
+              <span className="mt-0.5 block font-mono text-2xl font-bold text-[#BDF887]">
+                {livePreviewReport
+                  ? fmtUsd(livePreviewReport.totalMonthlySavingsMicroDollars)
+                  : "—"}
+              </span>
+              {livePreviewReport && (
+                <span className="block text-[11px] text-[#BDF887]/80 font-mono">
+                  {fmtUsd(livePreviewReport.totalAnnualSavingsMicroDollars)} / year
+                </span>
+              )}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            form="workload-audit-form"
+            disabled={unconfirmedCount > 0}
+            className="hidden lg:inline-flex w-full items-center justify-center rounded-xl bg-[#126C5D] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0e574b] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BDF887]"
+          >
+            Calculate savings
+          </button>
+
+          <p className="text-[11px] text-white/65">
+            {unconfirmedCount > 0
+              ? "Confirm all AI-extracted fields to generate the full audit."
+              : "Deterministic micro-dollar calculation. Your draft persists in localStorage."}
+          </p>
+        </aside>
       </div>
 
       {report && <TempResultsPreview report={report} workloads={workloads} />}
