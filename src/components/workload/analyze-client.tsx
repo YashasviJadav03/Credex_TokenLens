@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, Plus, RotateCcw, Sparkles } from "lucide-react";
+import { Check, Plus, RotateCcw, Sparkles, Upload } from "lucide-react";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { SAMPLE_WORKLOADS } from "@/data/sample-report";
+import { parseUsageCsv } from "@/features/intake/csv-import";
 import type { ExtractedWorkload } from "@/features/intake/schema";
 import { optimizeReport } from "@/features/optimizer/engine";
 import type { OptimizationReport, Workload } from "@/features/optimizer/types";
@@ -26,6 +27,8 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
   const [report, setReport] = useState<OptimizationReport | null>(null);
   const [submittedWorkloads, setSubmittedWorkloads] = useState<Workload[] | null>(null);
   const [calcError, setCalcError] = useState<string | null>(null);
+  const [csvWarnings, setCsvWarnings] = useState<string[]>([]);
+  const csvInputRef = useRef<HTMLInputElement>(null);
   const [reviewMeta, setReviewMeta] = useState<
     Record<
       string,
@@ -186,6 +189,29 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
     setReviewMeta({});
     setReport(null);
     setCalcError(null);
+    setCsvWarnings([]);
+  };
+
+  const handleCsvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setCalcError(null);
+    setCsvWarnings([]);
+    try {
+      const text = await file.text();
+      const parsed = parseUsageCsv(text);
+      setWorkloads(parsed.workloads);
+      reset({ workloads: parsed.workloads });
+      setReviewMeta({});
+      setReport(null);
+      setCsvWarnings(parsed.warnings);
+    } catch (err) {
+      setCalcError(
+        err instanceof Error ? err.message : "Could not parse usage CSV file.",
+      );
+    } finally {
+      e.target.value = "";
+    }
   };
 
   if (!hasHydrated) {
@@ -255,6 +281,22 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <input
+                ref={csvInputRef}
+                type="file"
+                accept=".csv,text/csv"
+                onChange={handleCsvUpload}
+                className="hidden"
+                aria-label="Import OpenAI or Anthropic usage CSV"
+              />
+              <button
+                type="button"
+                onClick={() => csvInputRef.current?.click()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#dce5e1] bg-white px-3 py-2 text-xs font-medium text-[#102820] hover:bg-[#eef3f1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#126C5D]"
+              >
+                <Upload className="h-3.5 w-3.5 text-[#126C5D]" aria-hidden="true" />
+                Import CSV
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -262,6 +304,7 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
                   reset({ workloads: SAMPLE_WORKLOADS });
                   setReviewMeta({});
                   setReport(null);
+                  setCsvWarnings([]);
                 }}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#dce5e1] bg-white px-3 py-2 text-xs font-medium text-[#102820] hover:bg-[#eef3f1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#126C5D]"
               >
@@ -287,6 +330,14 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
               </button>
             </div>
           </div>
+
+          {csvWarnings.length > 0 && (
+            <ul className="rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs text-amber-950 list-disc list-inside space-y-1">
+              {csvWarnings.map((w, i) => (
+                <li key={i}>{w}</li>
+              ))}
+            </ul>
+          )}
 
           <div className="space-y-4">
             {fields.map((field, index) => {
