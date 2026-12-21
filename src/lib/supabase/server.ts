@@ -15,10 +15,19 @@ export function getSupabaseServerClient(): SupabaseClient | null {
     return cachedServerClient;
   }
 
-  const url = process.env.SUPABASE_URL?.trim();
+  const url = (
+    process.env.SUPABASE_URL?.trim() ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()
+  );
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
-  if (!url || !serviceKey) {
+  if (
+    !url ||
+    !serviceKey ||
+    url.includes("<") ||
+    serviceKey.includes("<") ||
+    (!url.startsWith("https://") && !url.startsWith("http://"))
+  ) {
     cachedServerClient = null;
     return null;
   }
