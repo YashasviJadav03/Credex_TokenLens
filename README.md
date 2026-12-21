@@ -9,13 +9,18 @@ TokenLens is a free LLM cost audit and optimization web app built for engineerin
 
 1. **Landing Page (`/`):**
    ![Landing Page](public/screenshots/01-landing.png)
-2. **Workload Editor — Single Line (`/analyze`):**
-   ![Analyze Single Line](public/screenshots/02-analyze-single-line.png)
-3. **Workload Editor — Multi-Line Volume (`/analyze`):**
-   ![Analyze Multi-Line](public/screenshots/03-analyze-multi-line.png)
-4. **Workload Editor — Calculate Savings (`/analyze`):**
-   ![Analyze Calculate](public/screenshots/04-analyze-calculate.png)
-- *Note: Add a `/report/sample` results screenshot here once captured.*
+2. **AI Plain-English Intake (`/analyze`):**
+   ![AI Intake](public/screenshots/02-analyze-ai-intake.png)
+3. **Workload Review, Provenance Badges & Sticky Cost Overview (`/analyze`):**
+   ![Workload Review](public/screenshots/03-analyze-review-workload.png)
+4. **Instant Cost Audit Preview (`/analyze`):**
+   ![Instant Cost Audit Preview](public/screenshots/04-analyze-preview.png)
+5. **Shareable Report — KPI Hero & Cost Waterfall (`/report/[id]`):**
+   ![Report Waterfall](public/screenshots/05-report-waterfall.png)
+6. **Top-3 Model Options & Switching Checklist (`/report/[id]`):**
+   ![Model Recommendations](public/screenshots/06-report-recommendations.png)
+7. **What-If Scenario Simulator & Lead Capture (`/report/[id]`):**
+   ![Scenario Simulator & Lead Capture](public/screenshots/07-report-simulator-leads.png)
 
 ## Quick Start
 
