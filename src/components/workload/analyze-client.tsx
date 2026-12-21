@@ -27,6 +27,8 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
   const [report, setReport] = useState<OptimizationReport | null>(null);
   const [submittedWorkloads, setSubmittedWorkloads] = useState<Workload[] | null>(null);
   const [calcError, setCalcError] = useState<string | null>(null);
+  const [csvFileName, setCsvFileName] = useState<string | null>(null);
+  const [csvLineCount, setCsvLineCount] = useState<number>(0);
   const [csvWarnings, setCsvWarnings] = useState<string[]>([]);
   const csvInputRef = useRef<HTMLInputElement>(null);
   const [reviewMeta, setReviewMeta] = useState<
@@ -189,6 +191,8 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
     setReviewMeta({});
     setReport(null);
     setCalcError(null);
+    setCsvFileName(null);
+    setCsvLineCount(0);
     setCsvWarnings([]);
   };
 
@@ -196,6 +200,8 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
     const file = e.target.files?.[0];
     if (!file) return;
     setCalcError(null);
+    setCsvFileName(null);
+    setCsvLineCount(0);
     setCsvWarnings([]);
     try {
       const text = await file.text();
@@ -204,6 +210,8 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
       reset({ workloads: parsed.workloads });
       setReviewMeta({});
       setReport(null);
+      setCsvFileName(file.name);
+      setCsvLineCount(parsed.workloads.length);
       setCsvWarnings(parsed.warnings);
     } catch (err) {
       setCalcError(
@@ -304,6 +312,8 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
                   reset({ workloads: SAMPLE_WORKLOADS });
                   setReviewMeta({});
                   setReport(null);
+                  setCsvFileName(null);
+                  setCsvLineCount(0);
                   setCsvWarnings([]);
                 }}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#dce5e1] bg-white px-3 py-2 text-xs font-medium text-[#102820] hover:bg-[#eef3f1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#126C5D]"
@@ -330,6 +340,16 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
               </button>
             </div>
           </div>
+
+          {csvFileName && (
+            <div
+              role="status"
+              className="rounded-xl border border-[#b7e2ce] bg-[#ddf4e8] px-4 py-2.5 text-xs font-medium text-[#0d4f43]"
+            >
+              Imported <span className="font-mono font-semibold">{csvFileName}</span> (
+              {csvLineCount} workload line{csvLineCount === 1 ? "" : "s"}).
+            </div>
+          )}
 
           {csvWarnings.length > 0 && (
             <ul className="rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs text-amber-950 list-disc list-inside space-y-1">

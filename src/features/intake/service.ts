@@ -129,6 +129,7 @@ export async function defaultLlmProviderCaller(params: {
       });
 
       if (!res.ok) {
+        console.error("Intake provider HTTP error", { provider: "groq", modelId, status: res.status });
         throw Object.assign(new Error(`Groq HTTP ${res.status}`), {
           code: "PROVIDER_ERROR",
         });
@@ -173,6 +174,7 @@ export async function defaultLlmProviderCaller(params: {
     });
 
     if (!res.ok) {
+      console.error("Intake provider HTTP error", { provider: "gemini", modelId, status: res.status });
       throw Object.assign(new Error(`Gemini HTTP ${res.status}`), {
         code: "PROVIDER_ERROR",
       });
