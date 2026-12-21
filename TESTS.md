@@ -12,7 +12,7 @@ npm run typecheck   # tsc --noEmit
 npm run build       # Next.js production build
 ```
 
-## Automated Test Inventory (47 Vitest Tests + 3 Playwright E2E Journeys)
+## Automated Test Inventory (49 Vitest Tests + 3 Playwright E2E Journeys)
 
 | File | Count | What It Covers |
 | :--- | :---: | :--- |
@@ -25,13 +25,14 @@ npm run build       # Next.js production build
 | `tests/unit/reports.test.ts` | 4 | Server-side recomputation ignoring spoofed client savings, 21-char `nanoid` persistence, `toPublicReportDto` stripping `email`, `company`, `role`, `rawText`, and user-typed line names (`Line 1 - chat`), malformed report ID rejection |
 | `tests/unit/savings-bands.test.ts` | 4 | Savings band config boundary checks at `$0`, `$49.99` (`low`), `$50.00` (`medium`), `$1,000.00` (`medium`), `$1,000.01` (`high`), and `isAlreadyEfficient=true` |
 | `tests/unit/leads.test.ts` | 4 | Lead saved before Resend call, Resend `403` sandbox error handled gracefully without 500, honeypot silent drop, per-IP and per-recipient rate limiting on `POST /api/leads` |
+| `tests/unit/ux-guidance.test.ts` | 2 | Renders token usage guidance and model evaluation checklist cleanly |
 | `tests/e2e/tokenlens.spec.ts` | 3 | Playwright E2E (mocked `/api/intake`): landing -> analyze -> review -> confirm -> calculate; AI failure fallback preserving text; mobile `375px` viewport overflow check on `/report/sample` |
 
 ## Deliberately Excluded from Automated CI
 
 * **`tests/evals/run-intake-eval.ts` & `tests/evals/intake-cases.json`:** 8 realistic plain-English prompts meant to be run manually against a live LLM key (`npx tsx tests/evals/run-intake-eval.ts`) so CI never spends real API quota or depends on external provider uptime.
-* **Playwright in CI:** Kept out of `.github/workflows/ci.yml` unless stabilized across 3 consecutive runs; Vitest (`47` tests) is the required CI gate.
+* **Playwright in CI:** Kept out of `.github/workflows/ci.yml` unless stabilized across 3 consecutive runs; Vitest (`49` tests) is the required CI gate.
 
 ## Catalog & Documentation Consistency Check
 
-* `PRICING_SOURCES.md`, `MODEL_TIERS.md`, and `src/data/model-catalog.json` all align on the same 24 models across 6 providers (`catalogVersion: "2026-12-16.1"`), including DeepSeek's 2-tier `tierGaps` note and `deprecated: true` flags on `mistral-medium-3-5` and `mistral-large-2512`.
+* `PRICING_SOURCES.md`, `MODEL_TIERS.md`, and `src/data/model-catalog.json` all align on the same 22 models across 6 providers (`catalogVersion: "2026-12-16.1"`), including explicit `tierGaps` notes for DeepSeek and Mistral.

@@ -294,6 +294,29 @@ export function ReportView({
                 </li>
               ))}
             </ul>
+            {(usedModelIds.has("gemini-3.8-flash") ||
+              usedModelIds.has("gemini-4-carbon") ||
+              usedModelIds.has("gemini-4-neon") ||
+              usedModelIds.has("gemini-4-hydrogen")) && (
+              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-950 space-y-1">
+                <p className="font-semibold">Time-limited provider promotions</p>
+                {usedModelIds.has("gemini-3.8-flash") && (
+                  <p>
+                    • <span className="font-mono">gemini-3.8-flash</span> promotional pricing ends{" "}
+                    <strong>Dec 31, 2026</strong>.
+                  </p>
+                )}
+                {(usedModelIds.has("gemini-4-carbon") ||
+                  usedModelIds.has("gemini-4-neon") ||
+                  usedModelIds.has("gemini-4-hydrogen")) && (
+                  <p>
+                    • Gemini 4 implicit caching <span className="font-mono">$0</span> write fee
+                    ends <strong>Jan 11, 2027</strong> (paid cache write fee starts{" "}
+                    <strong>Jan 12, 2027</strong>).
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </section>
       </main>

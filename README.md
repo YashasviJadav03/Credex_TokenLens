@@ -1,6 +1,6 @@
 # TokenLens by Meterline
 
-TokenLens is a free LLM cost audit and optimization web app built for engineering leads and founding engineers at AI-powered startups. Describe your workloads in plain English or via the multi-line editor, and TokenLens deterministically calculates model downgrade, routing, prompt caching, and batch savings across 24 verified models and 6 providers—without requiring API keys or signup.
+TokenLens is a free LLM cost audit and optimization web app built for engineering leads and founding engineers at AI-powered startups. Describe your workloads in plain English or via the multi-line editor, and TokenLens deterministically calculates model downgrade, routing, prompt caching, and batch savings across 22 verified models and 6 providers—without requiring API keys or signup.
 
 - **Live Deployed URL:** [https://credex-token-lens.vercel.app/](https://credex-token-lens.vercel.app/)
 - **Demo Video (~2 min):** `TODO(VERIFY)` *(add Loom/YouTube link after recording)*
@@ -33,7 +33,7 @@ npm run dev
 ```bash
 npm run lint        # ESLint
 npm run typecheck   # TypeScript strict check
-npm run test        # 47 Vitest unit, integration & fast-check property tests
+npm run test        # 49 Vitest unit, integration & fast-check property tests
 npm run build       # Production build
 npm run test:e2e    # Playwright E2E journeys (after: npx playwright install chromium)
 ```
@@ -50,8 +50,8 @@ npm run test:e2e    # Playwright E2E journeys (after: npx playwright install chr
 | :--- | :---: | :--- |
 | `NEXT_PUBLIC_APP_URL` | Yes | Base URL for metadata, OG images, and emailed report links |
 | `AI_INTAKE_ENABLED` | Optional | Set `"false"` to hide AI intake and run pure manual mode |
-| `INTAKE_PROVIDER` / `INTAKE_MODEL_ID` | For AI intake | `"gemini"` or `"groq"` + active model ID |
-| `GEMINI_API_KEY` / `GROQ_API_KEY` | For AI intake | Server-only API key |
+| `INTAKE_PROVIDER` / `INTAKE_MODEL_ID` | For AI intake | `"gemini"` + active Gemini model ID |
+| `GEMINI_API_KEY` | For AI intake | Server-only Gemini API key |
 | `UPSTASH_REDIS_REST_URL` / `TOKEN` | For AI intake & RL | Sliding-window rate limit + atomic `$5/day` Lua budget guard |
 | `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | For save & leads | Server-only Postgres client (RLS enabled, no anon policies) |
 | `RESEND_API_KEY` / `RESEND_FROM_EMAIL` | For lead emails | Transactional email delivery (`POST /api/leads`) |

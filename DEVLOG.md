@@ -3,7 +3,7 @@
 Technical decisions, debugging notes, and AI-mistakes log for TokenLens by Meterline.
 
 ## Key Technical Decisions
-- **Pure deterministic optimizer (`src/features/optimizer/`):** Kept completely free of UI, DB, and network imports so it runs identically in browser previews, server API routes, and 225+ `fast-check` property tests.
+- **Pure deterministic optimizer (`src/features/optimizer/`):** Kept completely free of UI, DB, and network imports so it runs identically in browser previews, server API routes, and 3 `fast-check` property tests (`225` total generated runs).
 - **Integer micro-dollars (`1 USD = 1,000,000`):** Prevents floating-point drift when summing sub-cent per-token costs across segments (`downgrade + routing + caching + batch === totalSavings` to the exact micro-dollar).
 - **Together AI for hosted open-weight models:** Selected over Groq after verifying Groq's August 2026 deprecation of free/developer `llama-3.1-8b-instant` and `llama-3.3-70b-versatile` accounts.
 - **Fail-closed Redis Lua budget guard (`src/lib/budget-guard.ts`):** Atomic reservation against `budget:YYYY-MM-DD` (UTC, 48h TTL, `$5/day` cap) ensures concurrency cannot breach the cap, and if Redis is unreachable, intake fails closed to the manual form.

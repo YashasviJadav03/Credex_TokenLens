@@ -117,7 +117,7 @@ production changes.
 - **Company Stage:** Bootstrapped startup (2–5 employees)
 - **Date:** December 18, 2026
 - **Channel:** LinkedIn DM
-- **Permission to Quote:** Yes 
+- **Permission to Quote:** No verbatim quotes captured (notes only)
 - **Approximate Monthly LLM Spend:** $150–$250
 
 ### Conversation Summary
@@ -142,14 +142,13 @@ The discussion also highlighted the importance of providing
 official pricing sources, transparent calculations and
 practical explanations alongside recommendations.
 
-### Direct Quotes
+### Notes (Paraphrased — No Verbatim DM Quotes)
 
-- Reduce the time required to compare model pricing across
-  different providers.
-- Clearly explain how confidential application and customer
-  information is handled.
-- Provide transparent calculations that help users understand
-  their estimated savings.
+*Note: Exact verbatim sentences from the LinkedIn DM were not recorded, so the points below are paraphrased notes rather than direct quotes.*
+
+- Wanted to reduce the time required to compare model pricing across different providers.
+- Asked for a clear explanation of how confidential application and customer information is handled.
+- Wanted transparent calculations that help users understand their estimated savings.
 
 ### Most Surprising Thing
 

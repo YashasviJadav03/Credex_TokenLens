@@ -5,6 +5,7 @@
 ## Target User & Buying Moment
 
 - **Exact target user:** CTO or Founding Engineer at a seed-stage B2B AI SaaS company (5–30 employees) spending roughly **$1,000–$20,000/month** on LLM APIs.
+  *(Validation gap: all three customer conversations in `CUSTOMER_CONVERSATIONS.md` were with teams spending `$80–$500/month`, so the `$1,000–$20,000/month` buyer segment is still an unvalidated target.)*
 - **Trigger moment:** Customer adoption jumps, monthly OpenAI or Anthropic invoices spike, and gross margin drops ahead of a board update or seed-extension raise. They need to cut inference spend without breaking production quality.
 - **Search intent:** `"reduce OpenAI API costs"`, `"LLM model cost comparison"`, `"cheaper LLM for classification"`, `"prompt caching savings calculator"`.
 

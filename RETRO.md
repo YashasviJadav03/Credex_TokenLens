@@ -8,7 +8,7 @@ I was using integer micro-dollars instead of normal floating-point calculations 
 
 The first thing to investigate was the rounding logic. The issue was not with the pricing data itself but with how the costs were calculated at different stages of optimization.
 
-Some calculations were being divided into separate segments for normal and batch requests. These segments were rounded individually, even when caching or batch processing was not actually applied. This sometimes created a difference of one micro-dollar.
+Some calculations were being divided into separate segments for normal and batch requests. For example, when `fast-check` generated an edge case with `monthlyRequests: 1`, `batchEligibleRatio: 0.5`, and `repeatedPrefixRatio: 0` (so caching did not apply), splitting the single request across `nonBatch` and `batch` segments rounded each segment individually (`Math.round`), creating a 1-micro-dollar difference from the unsplit `afterModelChange` cost.
 
 The solution was to keep the previous cost unchanged whenever an optimization method was not applied. I updated the logic in `candidates.ts` so that caching and batch calculations only affected the cost when those methods were actually used.
 
@@ -74,11 +74,11 @@ This project helped me understand that AI can make development faster, but it do
 
 ## 5. Self-rating from 1 to 10 on discipline, code quality, design sense, problem-solving, and product thinking, with one sentence of reasoning each.
 
-- **Discipline — 8/10:** I maintained a structured development plan, made meaningful Git commits and documented my progress regularly, although I could improve how I distribute my time between development, testing and customer research.
-- **Code Quality — 8.5/10:** I kept the project modular, separated the cost calculation engine from the frontend and backend services, added schema validation and wrote automated tests, but there is still room for improving integration testing and handling additional production scenarios.
-- **Design Sense — 8/10:** I focused on building a clean and understandable interface that presents complicated pricing information in a simple way, although further usability testing with real users would help improve the experience.
-- **Problem-Solving — 9/10:** I was able to identify and resolve several technical problems involving cost calculation accuracy, dependency conflicts, deployment, AI response validation and concurrent API requests.
-- **Product Thinking — 8/10:** I considered the actual problems users face while managing LLM costs and focused on providing transparent recommendations, protecting user information and building a useful product rather than just implementing technical features, but more customer conversations are needed to validate my assumptions.
+- **Discipline — 6.5/10:** I started on Day 1 and kept commits structured across most of the week, but I missed committing on Day 5 (Dec 20) and had to catch up on consistency fixes on Day 6.
+- **Code Quality — 8/10:** I kept the project modular, separated the cost calculation engine from the frontend and backend services, added strict Zod validation, and wrote 49 automated Vitest tests, though live integration coverage against real external APIs is still thin.
+- **Design Sense — 7.5/10:** I focused on a clean and understandable interface that presents complicated pricing information clearly, although more usability testing and mobile Lighthouse tuning on the live deployment are still needed.
+- **Problem-Solving — 8/10:** I identified and resolved concrete issues involving 1-micro-dollar rounding, dependency conflicts, Vercel `metadataBase` build failures, AI response validation, and concurrent Redis budget reservations.
+- **Product Thinking — 6.5/10:** I built around transparency, privacy, and honest `$0`-savings handling, but all three early interviews were with teams spending under `$500/month` rather than our `$1,000–$20,000/month` target ICP, and the live LLM eval script still needs to be run against real keys.
 
 ## Overall Reflection
 

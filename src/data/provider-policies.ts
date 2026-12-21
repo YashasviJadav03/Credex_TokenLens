@@ -85,7 +85,8 @@ export const PROVIDER_POLICIES: Record<ProviderId, ProviderPolicy> = {
     cacheWriteMultiplier: 0,
     batchDiscount: 0.5,
     batchAndCacheStack: false,
-    tierGaps: null,
+    tierGaps:
+      "Mistral's active official catalog has flagship (mistral-large-4-0), small (mistral-small-2603), and smallest (ministral-3-3b-2512) models; deprecated tracker-only mid-tier models (mistral-medium-3-5, mistral-large-2512) were excluded.",
     policyNotes:
       "64-token cache blocks billed at 10% of standard input with no documented write surcharge; cache TTL unpublished; 50% Batch discount; batch+cache stacking disabled.",
   }),

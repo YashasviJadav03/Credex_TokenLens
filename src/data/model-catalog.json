@@ -380,58 +380,6 @@
       "checkedAt": "2026-12-16"
     },
     {
-      "id": "mistral-medium-3-5",
-      "provider": "mistral",
-      "displayName": "Mistral Medium 3.5 (Deprecated)",
-      "tierLabel": "upper-mid",
-      "deprecated": true,
-      "contextWindow": 256000,
-      "maxOutputTokens": 256000,
-      "pricing": {
-        "input": 1500000,
-        "output": 7500000,
-        "batchInput": 750000,
-        "batchOutput": 3750000
-      },
-      "taskTier": {
-        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
-        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
-        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
-        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
-        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" },
-        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-medium-3-5" }
-      },
-      "pricingSource": "https://docs.mistral.ai/models/mistral-medium-3-5",
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "mistral-large-2512",
-      "provider": "mistral",
-      "displayName": "Mistral Large 3 (Deprecated)",
-      "tierLabel": "mid",
-      "deprecated": true,
-      "contextWindow": 256000,
-      "maxOutputTokens": 256000,
-      "pricing": {
-        "input": 500000,
-        "output": 1500000,
-        "cachedInput": 50000,
-        "cacheWrite": 0,
-        "batchInput": 250000,
-        "batchOutput": 750000
-      },
-      "taskTier": {
-        "chat": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
-        "classification_extraction": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
-        "summarisation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
-        "code_generation": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
-        "rag_qa": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" },
-        "agentic": { "tier": "B", "basis": "judgment", "evidenceUrl": "https://docs.mistral.ai/models/mistral-large-3-25-12" }
-      },
-      "pricingSource": "https://docs.mistral.ai/models/mistral-large-3-25-12",
-      "checkedAt": "2026-12-16"
-    },
-    {
       "id": "mistral-small-2603",
       "provider": "mistral",
       "displayName": "Mistral Small 4",

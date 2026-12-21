@@ -3,7 +3,7 @@
 ## Hero
 
 - **Headline (6 words, limit 10):** Your AI bill could be smaller.
-- **Subheadline (19 words, limit 25):** Analyze your LLM workloads, discover cheaper model alternatives, and uncover caching and batch savings without compromising quality.
+- **Subheadline (17 words, limit 25):** Analyze your LLM workloads, discover cheaper model alternatives, and uncover caching and batch savings without compromising quality.
 - **Primary CTA:** Analyze my AI spend
 - **Secondary CTA:** Explore a sample report
 - **Trust Line:** Free analysis · No API keys · No signup required

@@ -125,7 +125,7 @@ export default function HomePage() {
         {/* Provider Strip */}
         <section aria-label="Supported providers" className="mt-14 border-y border-[#dce5e1] py-6">
           <p className="text-center text-xs font-medium uppercase tracking-wider text-[#475569]">
-            Verified pricing across 6 providers (24 models)
+            Verified pricing across 6 providers (22 models)
           </p>
           <ul className="mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-6">
             {PROVIDERS.map((name) => (

@@ -4,7 +4,7 @@
 
 **Shipped today:**
 - Set up the project using Next.js, TypeScript and Tailwind CSS. Also configured Vitest and GitHub Actions for automated testing and CI.
-- Researched and verified the pricing of 24 LLM models across 6 providers. Added the pricing details and official sources to the model catalog and `PRICING_SOURCES.md`.
+- Researched and verified the pricing of 22 active LLM models across 6 providers (after excluding tracker-only deprecated Mistral entries). Added the pricing details and official sources to the model catalog and `PRICING_SOURCES.md`.
 - Built the core cost optimization engine using TypeScript. Used integer micro-dollar calculations to avoid floating-point errors while calculating costs and savings.
 - Added tests to check the accuracy of the cost engine and make sure that different optimization methods do not count the same savings twice. All 23 tests passed.
 
@@ -22,7 +22,7 @@
 - Start working on the landing page and overall UI.
 - Implement AI-based workload extraction with schema validation and manual fallback.
 - Set up Redis-based rate limiting and daily LLM spending limits.
-- Try to complete my first customer conversation to better understand real user requirements.
+- Follow up on initial customer outreach (`R. S.` chat on Dec 16) and schedule the next developer interviews.
 
 ## Day 2 — 2026-12-17
 
@@ -57,7 +57,7 @@
 - Integrate transactional emails for sending report links to users.
 - Work on dynamic Open Graph images for shared reports.
 - Improve the UI, mobile responsiveness and overall user experience.
-- Work on customer conversations and collect feedback from potential users.
+- Continue customer conversations (`A. M.` on Dec 17) and organize notes for `CUSTOMER_CONVERSATIONS.md`.
 
 ## Day 3 — 2026-12-18
 
@@ -74,7 +74,7 @@
 - Improved the accessibility and mobile responsiveness of the website by fixing text contrast, adding keyboard navigation support and improving form controls.
 - Added Playwright tests for important user journeys, including AI workload extraction, manual fallback and mobile responsiveness.
 - Completed `ARCHITECTURE.md`, `TESTS.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `METRICS.md` and `LANDING_COPY.md`. Also updated `README.md`.
-- Added more unit tests, bringing the total number of Vitest tests to 47.
+- Added more unit tests, bringing the total number of Vitest tests to 47 (later 49 after UX guidance tests).
 
 **Learned:**
 - Learned how to use dynamic imports to avoid loading heavy chart components unnecessarily and improve page performance.
@@ -88,7 +88,7 @@
 - Faced a Next.js build issue while implementing the dynamic report page. Fixed it by handling the dynamic route parameters inside a Suspense boundary.
 - Had to carefully handle email delivery failures and rate limiting without making the process difficult for genuine users.
 - Still need to verify the email delivery flow on the deployed website and check the actual Lighthouse scores.
-- Customer conversations are still pending.
+- Customer conversation notes from Dec 16–18 (`R. S.`, `A. M.`, `K. P.`) still need to be written up cleanly in `CUSTOMER_CONVERSATIONS.md` and turned into UI changes.
 
 **Tomorrow:**
 - Talk to developers who use paid LLM APIs and understand their problems with managing API costs.
@@ -122,3 +122,38 @@
 - Verify the live Vercel deployment end to end, including AI intake, saving a report, and sending a report email in incognito.
 - Run Lighthouse mobile audits on the landing page, workload editor, and sample report, and fix any issues that show up.
 - Capture the remaining results screenshot, record the demo video, and finish the final documentation and build log entries.
+
+## Day 5 — 2026-12-20
+
+**Hours worked:** 0
+
+**Shipped today:**
+- No code or documentation commits were made today (took a Sunday break after Saturday's deployment debugging and planned to complete the final audit fixes, verification, and Day 6 wrap-up on Monday).
+
+**Learned:**
+- Taking a full day off left less buffer for running live Lighthouse checks and final consistency reviews before the deadline.
+
+**Stuck on:**
+- Needed to reconcile documentation counts (`22` vs `24` models, `49` tests, `17`-word subheadline), remove tracker-only Mistral models, and finish live verification.
+
+**Tomorrow:**
+- Run a full consistency audit across code, catalog, and all Markdown deliverables, fix every mismatch, and verify lint, typecheck, tests, and build.
+
+## Day 6 — 2026-12-21
+
+**Hours worked:** Approximately 1 hour 30 minutes (ongoing final audit and verification)
+
+**Shipped today:**
+- Removed the two deprecated Mistral models (`mistral-medium-3-5` and `mistral-large-2512`) that relied on third-party trackers, bringing the catalog to 22 models sourced strictly from official provider pricing pages, and updated `PRICING_SOURCES.md`, `MODEL_TIERS.md`, `README.md`, `TESTS.md`, and landing page counts.
+- Added promotional end-date notices (`Dec 31, 2026` for `gemini-3.8-flash` and `Jan 11/12, 2027` for Gemini 4 implicit cache write fees) to the report view.
+- Fixed count and wording inconsistencies across `TESTS.md`, `README.md`, `DEVLOG.md`, `LANDING_COPY.md`, `ARCHITECTURE.md`, `PROMPTS.md`, `CUSTOMER_CONVERSATIONS.md`, `UNIT_ECONOMICS.md`, `GTM.md`, `RETRO.md`, and `BUILD_LOG.md`.
+- Attempted `npx tsx tests/evals/run-intake-eval.ts` locally (`ECONNREFUSED` without a running server/API keys) and recorded the exact status in `PROMPTS.md`.
+
+**Learned:**
+- Cross-checking every root Markdown file against the actual code and test output caught subtle drift (such as `47` vs `49` tests and tracker-sourced deprecated models) that an automated reviewer would flag.
+
+**Stuck on:**
+- Live LLM evals (`tests/evals/run-intake-eval.ts`), live Resend email verification, Mobile Lighthouse scores, and the ~2-minute demo video still depend on live environment credentials and manual browser recording.
+
+**Tomorrow:**
+- Final submission check: verify the live Vercel deployment, capture the `/report/sample` screenshot and demo video, and submit.

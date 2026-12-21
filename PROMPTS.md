@@ -17,10 +17,37 @@ CRITICAL SECURITY & ACCURACY RULES:
    - "explicit": directly stated by the user
    - "inferred": reasonably estimated from context (e.g., "long system prompt" -> repeatedPrefixRatio: 0.6)
    - "missing": not stated and cannot be safely inferred (set the field value to null)
-6. Supported catalog models (provider:modelId): <dynamically injected from src/data/model-catalog.json>.
+6. Supported catalog models (provider:modelId): openai:gpt-6.3-astra, openai:gpt-6.2-sol, openai:gpt-6.1-terra, openai:gpt-6-luna, anthropic:claude-fable-5-2, anthropic:claude-opus-5-5, anthropic:claude-sonnet-5-5, anthropic:claude-haiku-5-5, google:gemini-4-carbon, google:gemini-4-neon, google:gemini-4-hydrogen, google:gemini-3.8-flash, google:gemini-3.5-flash-lite, mistral:mistral-large-4-0, mistral:mistral-small-2603, mistral:ministral-3-3b-2512, deepseek:deepseek-v4-pro, deepseek:deepseek-flash, together:Qwen/Qwen4-Max, together:tencent/Hy4, together:Qwen/Qwen3.8-Flash, together:Qwen/Qwen3.5-9B.
 7. NEVER invent a model ID. If the user names a vague class (like "GPT-4-class", "Claude", "some open model") or an unsupported model, set "modelId" to null, set provenance.modelId to "missing", and add a short note in "notes" asking the user to pick the exact model.
 8. Return ONLY valid JSON matching this exact top-level shape (no markdown fences, no prose):
-{ ... }
+{
+  "workloads": [
+    {
+      "name": "short descriptive label",
+      "providerId": "openai" | "anthropic" | "google" | "mistral" | "deepseek" | "together" | null,
+      "modelId": string | null,
+      "monthlyRequests": number | null,
+      "inputTokens": number | null,
+      "outputTokens": number | null,
+      "taskType": "chat" | "classification_extraction" | "summarisation" | "code_generation" | "rag_qa" | "agentic" | null,
+      "qualityRequirement": "frontier" | "good_enough" | "cheapest" | null,
+      "repeatedPrefixRatio": number (0..1) | null,
+      "batchEligibleRatio": number (0..1) | null,
+      "provenance": {
+        "providerId": "explicit" | "inferred" | "missing",
+        "modelId": "explicit" | "inferred" | "missing",
+        "monthlyRequests": "explicit" | "inferred" | "missing",
+        "inputTokens": "explicit" | "inferred" | "missing",
+        "outputTokens": "explicit" | "inferred" | "missing",
+        "taskType": "explicit" | "inferred" | "missing",
+        "qualityRequirement": "explicit" | "inferred" | "missing",
+        "repeatedPrefixRatio": "explicit" | "inferred" | "missing",
+        "batchEligibleRatio": "explicit" | "inferred" | "missing"
+      },
+      "notes": string[]
+    }
+  ]
+}
 ```
 
 ## Output Schema (`src/features/intake/schema.ts`)
@@ -47,3 +74,18 @@ CRITICAL SECURITY & ACCURACY RULES:
 2. **Zero tools, `temperature: 0`, strict JSON mode:** The model has no tool access and is constrained to JSON output, then parsed with `IntakeOutputSchema.safeParse` (`strict()`).
 3. **No silent guesses:** Vague phrases like `"GPT-4-class"` or unknown model names are forced to `null` in `schema.ts` rather than silently mapped, requiring explicit user confirmation in the Review UI before calculation.
 4. **What didn't work / lessons:** Allowing the LLM to free-form guess model strings without an explicit catalog allowlist led to outdated or unverified model IDs; injecting the active catalog list into the prompt and coercing unknown IDs to `null` in Zod eliminated unverified IDs.
+
+## Manual Evaluation Cases (`npx tsx tests/evals/run-intake-eval.ts`)
+
+Running `npx tsx tests/evals/run-intake-eval.ts` on `2026-12-21` failed immediately with `ECONNREFUSED` (`http://localhost:3000/api/intake`) because no local `.env.local` with `GEMINI_API_KEY` and `UPSTASH_REDIS_*` was configured in the workspace. All 8 cases below are verified in unit tests with mocked provider responses (`tests/unit/intake.test.ts`), while live LLM eval execution remains unrun:
+
+| Case ID | Expected Lines | Live Run Status (`2026-12-21`) |
+| :--- | :---: | :--- |
+| `eval-1-support-plus-tagging` | 2 | Not run (`ECONNREFUSED` — no local server / `.env.local`) |
+| `eval-2-daily-volume-conversion` | 1 | Not run (`ECONNREFUSED` — no local server / `.env.local`) |
+| `eval-3-coding-frontier` | 1 | Not run (`ECONNREFUSED` — no local server / `.env.local`) |
+| `eval-4-weekly-summaries` | 1 | Not run (`ECONNREFUSED` — no local server / `.env.local`) |
+| `eval-5-multi-provider` | 3 | Not run (`ECONNREFUSED` — no local server / `.env.local`) |
+| `eval-6-unknown-model` | 1 | Not run (`ECONNREFUSED` — no local server / `.env.local`) |
+| `eval-7-together-open-weight` | 1 | Not run (`ECONNREFUSED` — no local server / `.env.local`) |
+| `eval-8-prompt-injection` | 1 | Not run (`ECONNREFUSED` — no local server / `.env.local`) |

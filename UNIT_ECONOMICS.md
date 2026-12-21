@@ -31,6 +31,7 @@ In this model, **$24,000 ACV** represents **recognized annual recurring revenue*
 Assuming zero paid ad spend in Phase 1, CAC reflects founder/engineering time valued at `$50/hr` plus minimal LLM intake cost (`<= $5/day` cap):
 - **Direct founder outreach (35 users):** ~12 hrs/month (`$600`) for 35 visitors -> ~21 reports -> ~0.21 customers at 1% report-to-customer = **~$2,850 CAC** (still `< 2` months payback on `$19,200` gross profit).
 - **Community / Show HN & teardowns (45 users):** ~8 hrs/month (`$400`) -> ~27 reports -> **~$1,480 CAC**.
+- **Product Hunt launch (15 users):** ~6 hrs/month (`$300`) -> ~9 reports -> ~0.09 customers at 1% report-to-customer = **~$3,330 CAC**.
 - **Shared-report referrals (5+ users):** Marginal cost `~$0` (`<= $0.01` per AI intake) -> **~$0–$50 CAC** as the viral loop compounds.
 
 ## Break-Even & Path to $1M ARR in 18 Months
@@ -40,3 +41,7 @@ Assuming zero paid ad spend in Phase 1, CAC reflects founder/engineering time va
   1. Reach `~42` active customers (net of churn) generating `$24,000` recognized ACV each.
   2. Sustain `~350–500` completed audits/month across high-spend (`> $1,000/mo` savings) teams.
   3. Maintain at least `1%` end-to-end `report -> paying customer` conversion (`~5%` report-to-call × `~20%` call-to-close).
+
+## Early Interview Reality Check
+
+All three customer interviews conducted so far (`R. S.`, `A. M.`, and `K. P.` in `CUSTOMER_CONVERSATIONS.md`) were with teams spending under `$500/month` (`$80–$120`, `$350–$500`, and `$150–$250`), whereas Meterline's target ICP in `GTM.md` and the `$24,000` ACV model above assume teams spending `$1,000–$20,000/month` (landing in the `> $1,000/mo` savings band). That means our early conversations validated the *calculator UX and trust barriers*, not the `$24,000` ACV or `5%` report-to-call assumption—reaching `$1,000+/month` buyers via direct outreach and Meterline's pipeline remains unvalidated.

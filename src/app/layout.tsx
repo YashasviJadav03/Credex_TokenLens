@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TokenLens by Meterline",
     description:
-      "Free LLM cost audit across 6 providers and 24 verified models.",
+      "Free LLM cost audit across 6 providers and 22 verified models.",
   },
 };
 

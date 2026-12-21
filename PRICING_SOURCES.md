@@ -1,12 +1,12 @@
 # PRICING_SOURCES
 
-This file is the single source of truth for all model pricing, context limits, and provider discount policies in TokenLens, verified on `2026-12-16`. It covers 24 models across all six required provider categories—OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Together AI (selected as the hosted open-weight provider following Groq's August 2026 deprecation of free/dev `llama-3.1-8b-instant` and `llama-3.3-70b-versatile` accounts and shift to sales-gated 70B pricing)—spanning flagship, mid-tier, and smallest active models, with an explicit `tierGaps` note for DeepSeek. Primary vendor documentation is separated from third-party pricing trackers throughout, and any unpublished or unconfirmed limit is stated explicitly and handled conservatively in the cost engine.
+This file is the single source of truth for all model pricing, context limits, and provider discount policies in TokenLens, verified on `2026-12-16`. It covers 22 models across all six required provider categories—OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Together AI (selected as the hosted open-weight provider following Groq's August 2026 deprecation of free/dev `llama-3.1-8b-instant` and `llama-3.3-70b-versatile` accounts and shift to sales-gated 70B pricing)—spanning flagship, mid-tier, and smallest active models, with explicit `tierGaps` notes for DeepSeek and Mistral. Every included price is sourced from primary official vendor documentation, and any unpublished or unconfirmed limit is stated explicitly and handled conservatively in the cost engine.
 
 Per `AGENTS.md`, `src/features/optimizer` represents all money as integer micro-dollars (`1 USD = 1,000,000 micro-dollars`) and rounds once per cost segment. Because sub-dollar per-million rates such as `$0.003` per 1M tokens (`deepseek-flash` off-peak cache hit) are fractional at the single-token level, the catalog stores rates as integer micro-dollars per 1M tokens (for example, `$0.003 = 3,000` micro-dollars per 1M tokens) and rounds once per traffic segment using `Math.round((tokens * rateMicroDollarsPer1M) / 1_000_000)` before summing.
 
 ## Master Catalog Summary
 
-The table below consolidates standard per-1M-token USD rates, integer micro-dollar rates per 1M tokens, context limits, and verification status across all 24 catalog entries as of `2026-12-16`.
+The table below consolidates standard per-1M-token USD rates, integer micro-dollar rates per 1M tokens, context limits, and verification status across all 22 catalog entries as of `2026-12-16`.
 
 | Provider | Model Name / ID | Tier | Input ($/1M) | Output ($/1M) | Cached Input ($/1M) | Cache Write ($/1M) | Batch In / Out ($/1M) | Context Window | Max Output | Micro-Dollars/1M (In / Out) | Verification Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -24,8 +24,6 @@ The table below consolidates standard per-1M-token USD rates, integer micro-doll
 | Google Gemini | `gemini-3.8-flash` | Small-mid | $0.75 (promo to 2026-12-31) | $3.75 (promo) | $0.075 | N/A (storage $0.50/1M/hr) | $0.375 / $1.875 (promo to 2026-12-31) | 1,000,000 | 65,536 | 750,000 / 3,750,000 | Primary verified |
 | Google Gemini | `gemini-3.5-flash-lite` | Smallest | $0.30 | $2.50 | $0.03 | N/A (storage $1.00/1M/hr) | N/A (no batch) | 1,048,576 | 65,536 | 300,000 / 2,500,000 | Primary verified |
 | Mistral | `mistral-large-4-0` | Flagship | $0.70 | $2.10 | $0.07 | $0.00 (no write fee) | $0.35 / $1.05 (-50% batch) | 1,000,000 | 1,000,000 (ctx cap) | 700,000 / 2,100,000 | Primary docs & batch |
-| Mistral | `mistral-medium-3-5` (Deprecated) | Upper-mid | $1.50 | $7.50 | N/A | N/A | $0.75 / $3.75 (-50% batch) | 256,000 | 256,000 (ctx cap) | 1,500,000 / 7,500,000 | Trackers; deprecated |
-| Mistral | `mistral-large-2512` (Deprecated) | Mid-tier | $0.50 | $1.50 | $0.05 | $0.00 (no write fee) | $0.25 / $0.75 (-50% batch) | 256,000 | 256,000 (ctx cap) | 500,000 / 1,500,000 | Trackers; deprecated |
 | Mistral | `mistral-small-2603` | Small | $0.15 | $0.60 | $0.015 | $0.00 (no write fee) | $0.075 / $0.30 (-50% batch) | 262,144 | 262,144 (ctx cap) | 150,000 / 600,000 | Primary docs & batch (corrected context) |
 | Mistral | `ministral-3-3b-2512` | Smallest | $0.10 | $0.10 | $0.01 | $0.00 (no write fee) | $0.05 / $0.05 (-50% batch) | 256,000 | 256,000 (ctx cap) | 100,000 / 100,000 | Primary docs & batch |
 | DeepSeek | `deepseek-v4-pro` (`DeepSeek-V4-Pro-0813`) | Flagship | $1.32 Peak / $0.66 Off-Peak | $3.96 Peak / $1.98 Off-Peak | $0.044 Peak / $0.022 Off-Peak | $0.00 (auto-cache) | N/A (50% Off-Peak) | 1,000,000 | 384,000 | 1,320,000 / 3,960,000 (Peak) | Fully primary verified |
@@ -103,19 +101,12 @@ The table below consolidates standard per-1M-token USD rates, integer micro-doll
 
 ## Mistral
 
-Note: https://mistral.ai/pricing/ blocked automated scraping beyond plan summaries, while Mistral's official documentation (https://docs.mistral.ai) confirms `mistral-large-4-0`, `mistral-small-2603`, `ministral-3-8b-25-12`, the 50% Batch discount, and prompt caching mechanics. Note that `mistral-medium-3-5` and `mistral-large-3` (`mistral-large-2512`) are marked deprecated in official docs in favor of `mistral-large-4-0`.
+Note: https://mistral.ai/pricing/ blocked automated scraping beyond plan summaries, while Mistral's official documentation (https://docs.mistral.ai) confirms `mistral-large-4-0`, `mistral-small-2603`, `ministral-3-3b-2512`, the 50% Batch discount, and prompt caching mechanics. Deprecated models whose prices appeared only on third-party trackers (`mistral-medium-3-5` and `mistral-large-2512`) were removed from the catalog to adhere strictly to official vendor pricing sources.
 
 - `mistral-large-4-0` (`mistral-large-4`, Flagship): input $0.70 / output $2.10 per 1M tokens — https://docs.mistral.ai/models/mistral-large-4-0 and https://docs.mistral.ai/inference/pricing — checked 2026-12-16
 - Prompt caching (`mistral-large-4-0`): write $0.00 (no write surcharge documented) / read $0.07 per 1M tokens — https://docs.mistral.ai/models/mistral-large-4-0 and https://docs.mistral.ai/inference/conversations/advanced/prompt-caching — checked 2026-12-16
 - Batch (`mistral-large-4-0`): input $0.35 / output $1.05 per 1M tokens (-50% Batch API discount) — https://docs.mistral.ai/inference/batch-processing — checked 2026-12-16
 - Limits (`mistral-large-4-0`): context window 1,000,000 / max output 1,000,000 (bounded by context window) — https://docs.mistral.ai/models/mistral-large-4-0 — checked 2026-12-16
-- `mistral-medium-3-5` (Deprecated since 2026-06-09): input $1.50 / output $7.50 per 1M tokens (secondary trackers) — https://docs.mistral.ai/models/mistral-medium-3-5 (trackers https://benchlm.ai/mistral/api-pricing, https://perimattic.com/products/llm-gateway/pricing/mistral-api/) — checked 2026-12-16
-- Batch (`mistral-medium-3-5`): input $0.75 / output $3.75 per 1M tokens (secondary trackers) — https://perimattic.com/products/llm-gateway/pricing/mistral-api/ — checked 2026-12-16
-- Limits (`mistral-medium-3-5`): context window 256,000 / max output 256,000 (bounded by context window) — https://docs.mistral.ai/resources/release-note/2026-04-28-mistral-medium-3-5-release — checked 2026-12-16
-- `mistral-large-2512` (`mistral-large-3`, Deprecated since 2026-10-31): input $0.50 / output $1.50 per 1M tokens (secondary trackers) — https://docs.mistral.ai/models/mistral-large-3-25-12 (trackers https://www.maximem.ai/blog/mistral-api-pricing-2026, https://benchlm.ai/mistral/api-pricing) — checked 2026-12-16
-- Prompt caching (`mistral-large-2512`): write $0.00 / read $0.05 per 1M tokens (secondary tracker) — https://www.maximem.ai/blog/mistral-api-pricing-2026 — checked 2026-12-16
-- Batch (`mistral-large-2512`): input $0.25 / output $0.75 per 1M tokens (secondary trackers) — https://perimattic.com/products/llm-gateway/pricing/mistral-api/ — checked 2026-12-16
-- Limits (`mistral-large-2512`): context window 256,000 / max output 256,000 (bounded by context window) — https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release — checked 2026-12-16
 - `mistral-small-2603` (`mistral-small-4`, Small): input $0.15 / output $0.60 per 1M tokens — https://docs.mistral.ai/models/mistral-small-4 — checked 2026-12-16
 - Prompt caching (`mistral-small-2603`): write $0.00 / read $0.015 per 1M tokens (10% cached-input rule) — https://docs.mistral.ai/inference/conversations/advanced/prompt-caching — checked 2026-12-16
 - Batch (`mistral-small-2603`): input $0.075 / output $0.30 per 1M tokens (-50% Batch API discount) — https://docs.mistral.ai/inference/batch-processing — checked 2026-12-16
@@ -155,5 +146,4 @@ Together AI was selected over Groq because Groq deprecated `llama-3.1-8b-instant
 ## Verification Notes
 
 * Mistral models do not publish a separate smaller `max_output_tokens` cap per model; total tokens (`prompt + completion`) are bounded by each model's context window.
-* `mistral-medium-3-5` and `mistral-large-2512` are marked deprecated in Mistral docs in favor of `mistral-large-4-0` and are flagged `deprecated: true` in the catalog.
 * Together AI `Qwen/Qwen4-Max` and `tencent/Hy4` max output limits and `Qwen/Qwen3.8-Flash` / `Qwen/Qwen3.5-9B` context limits are conservatively bounded or omitted where not explicitly published in the serverless table.

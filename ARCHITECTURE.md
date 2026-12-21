@@ -9,7 +9,7 @@ flowchart TD
   U["Visitor Browser (React + RHF + Zustand localStorage)"] -->|"Plain-English text"| INTAKE["POST /api/intake"]
   INTAKE -->|"Sliding window 5/10m per IP"| RL["Upstash Rate Limiter"]
   INTAKE -->|"Atomic Lua $5/day cap"| BG["Redis Budget Guard (budget:YYYY-MM-DD)"]
-  INTAKE -->|"10s timeout, max 1500 tokens"| LLM["Gemini / Groq (Extraction Only)"]
+  INTAKE -->|"10s timeout, max 1500 tokens"| LLM["Gemini API (Extraction Only)"]
   LLM -->|"Strict Zod + unknown model -> null"| UI["Review UI (Confirm inferred/missing)"]
 
   U -->|"Validated Workloads"| OPT["POST /api/optimize"]
