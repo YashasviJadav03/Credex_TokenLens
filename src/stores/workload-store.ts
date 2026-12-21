@@ -2,8 +2,28 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { MODEL_CATALOG } from "@/data/catalog";
 import type { Workload } from "@/features/optimizer/types";
 import { getDefaultRoutedShare } from "@/features/optimizer/workload-schema";
+
+const KNOWN_MODELS = new Map(MODEL_CATALOG.models.map((m) => [m.id, m]));
+
+function sanitizeHydratedWorkloads(items: Workload[] | undefined): Workload[] {
+  if (!Array.isArray(items) || items.length === 0) return INITIAL_WORKLOADS;
+  return items.map((w, idx) => {
+    const known = KNOWN_MODELS.get(w.modelId);
+    if (known && known.provider === w.providerId) return w;
+    const fallback =
+      MODEL_CATALOG.models.find((m) => m.provider === w.providerId && !m.deprecated) ??
+      MODEL_CATALOG.models[0];
+    return {
+      ...w,
+      id: w.id || `line-${idx + 1}`,
+      providerId: fallback.provider,
+      modelId: fallback.id,
+    };
+  });
+}
 
 export function createBlankWorkload(index: number): Workload {
   return {
@@ -61,7 +81,10 @@ export const useWorkloadStore = create<WorkloadStoreState>()(
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ workloads: state.workloads }),
       onRehydrateStorage: () => (state) => {
-        state?.setHasHydrated(true);
+        if (state) {
+          state.setWorkloads(sanitizeHydratedWorkloads(state.workloads));
+          state.setHasHydrated(true);
+        }
       },
     },
   ),

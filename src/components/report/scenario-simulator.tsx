@@ -53,7 +53,11 @@ export function ScenarioSimulator({ lines }: { lines: PublicReportLineDto[] }) {
             ? 0.2
             : 0,
     };
-    return optimizeWorkload(workload);
+    try {
+      return optimizeWorkload(workload);
+    } catch {
+      return null;
+    }
   }, [
     batchPct,
     firstLine?.taskType,
@@ -77,7 +81,7 @@ export function ScenarioSimulator({ lines }: { lines: PublicReportLineDto[] }) {
   };
 
   const optWidth =
-    simResult.currentMonthlyMicroDollars > 0
+    simResult && simResult.currentMonthlyMicroDollars > 0
       ? Math.max(
           4,
           Math.round(
@@ -264,13 +268,13 @@ export function ScenarioSimulator({ lines }: { lines: PublicReportLineDto[] }) {
               <div>
                 <span className="block text-[11px] text-white/70">Current / mo</span>
                 <span className="font-mono text-lg font-bold text-white">
-                  {formatUsd(simResult.currentMonthlyMicroDollars)}
+                  {simResult ? formatUsd(simResult.currentMonthlyMicroDollars) : "—"}
                 </span>
               </div>
               <div>
                 <span className="block text-[11px] text-[#BDF887]">Optimized / mo</span>
                 <span className="font-mono text-lg font-bold text-[#BDF887]">
-                  {formatUsd(simResult.optimizedMonthlyMicroDollars)}
+                  {simResult ? formatUsd(simResult.optimizedMonthlyMicroDollars) : "—"}
                 </span>
               </div>
             </div>
@@ -279,7 +283,9 @@ export function ScenarioSimulator({ lines }: { lines: PublicReportLineDto[] }) {
               <div>
                 <div className="flex justify-between text-white/75 mb-1">
                   <span>Current</span>
-                  <span className="font-mono">{formatUsd(simResult.currentMonthlyMicroDollars)}</span>
+                  <span className="font-mono">
+                    {simResult ? formatUsd(simResult.currentMonthlyMicroDollars) : "—"}
+                  </span>
                 </div>
                 <div className="h-2.5 w-full rounded-full bg-white/10">
                   <div className="h-2.5 w-full rounded-full bg-white/40" />
@@ -289,7 +295,7 @@ export function ScenarioSimulator({ lines }: { lines: PublicReportLineDto[] }) {
                 <div className="flex justify-between text-[#BDF887] mb-1">
                   <span>Optimized</span>
                   <span className="font-mono">
-                    {formatUsd(simResult.optimizedMonthlyMicroDollars)}
+                    {simResult ? formatUsd(simResult.optimizedMonthlyMicroDollars) : "—"}
                   </span>
                 </div>
                 <div className="h-2.5 w-full rounded-full bg-white/10">
@@ -306,7 +312,7 @@ export function ScenarioSimulator({ lines }: { lines: PublicReportLineDto[] }) {
             <div className="flex items-baseline justify-between">
               <span className="text-xs text-white/75">Projected annual savings</span>
               <span className="font-mono text-xl font-bold text-[#BDF887]">
-                {formatUsd(simResult.annualSavingsMicroDollars)}/yr
+                {simResult ? `${formatUsd(simResult.annualSavingsMicroDollars)}/yr` : "—"}
               </span>
             </div>
             <p className="mt-1 text-[11px] text-white/65">

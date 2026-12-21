@@ -7,7 +7,7 @@ import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { SAMPLE_WORKLOADS } from "@/data/sample-report";
 import type { ExtractedWorkload } from "@/features/intake/schema";
 import { optimizeReport } from "@/features/optimizer/engine";
-import type { OptimizationReport } from "@/features/optimizer/types";
+import type { OptimizationReport, Workload } from "@/features/optimizer/types";
 import {
   WorkloadListSchema,
   type WorkloadFormValues,
@@ -24,6 +24,7 @@ interface AnalyzeClientProps {
 export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
   const { workloads, hasHydrated, setWorkloads, resetWorkloads } = useWorkloadStore();
   const [report, setReport] = useState<OptimizationReport | null>(null);
+  const [submittedWorkloads, setSubmittedWorkloads] = useState<Workload[] | null>(null);
   const [calcError, setCalcError] = useState<string | null>(null);
   const [reviewMeta, setReviewMeta] = useState<
     Record<
@@ -139,22 +140,44 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
     });
   };
 
-  const onCalculate = handleSubmit((data) => {
-    if (unconfirmedCount > 0) {
-      setCalcError("Please confirm all AI-inferred and missing fields before calculating.");
-      return;
-    }
-    setCalcError(null);
-    try {
-      setWorkloads(data.workloads);
-      const result = optimizeReport(data.workloads);
-      setReport(result);
-    } catch (err) {
-      setCalcError(
-        err instanceof Error ? err.message : "Could not calculate optimization report.",
-      );
-    }
-  });
+  const onCalculate = handleSubmit(
+    (data) => {
+      if (unconfirmedCount > 0) {
+        setCalcError("Please confirm all AI-inferred and missing fields before calculating.");
+        return;
+      }
+      setCalcError(null);
+      try {
+        setWorkloads(data.workloads);
+        setSubmittedWorkloads(data.workloads);
+        const result = optimizeReport(data.workloads);
+        setReport(result);
+        setTimeout(() => {
+          document
+            .getElementById("optimization-preview-section")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 50);
+      } catch (err) {
+        setCalcError(
+          err instanceof Error ? err.message : "Could not calculate optimization report.",
+        );
+      }
+    },
+    (fieldErrors) => {
+      const firstLineErr = fieldErrors.workloads?.find?.(Boolean);
+      const firstErr = firstLineErr
+        ? Object.values(firstLineErr).find(
+            (e): e is { message?: string } =>
+              Boolean(e && typeof e === "object" && "message" in e),
+          )
+        : undefined;
+      const firstMsg =
+        firstErr?.message ||
+        fieldErrors.workloads?.message ||
+        "Please fix the highlighted workload fields above before calculating.";
+      setCalcError(String(firstMsg));
+    },
+  );
 
   const handleReset = () => {
     resetWorkloads();
@@ -189,7 +212,7 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+      <form onSubmit={onCalculate} noValidate className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-8 space-y-5">
       {aiIntakeEnabled && (
         <IntakePanel
@@ -221,8 +244,7 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
         </div>
       )}
 
-      <div ref={manualSectionRef}>
-        <form id="workload-audit-form" onSubmit={onCalculate} noValidate className="space-y-5">
+      <div ref={manualSectionRef} className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dce5e1] bg-white px-4 py-3">
             <div>
               <span className="text-xs uppercase tracking-wide text-[#475569]">
@@ -365,9 +387,8 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
               Calculate savings
             </button>
           </div>
-        </form>
-      </div>
         </div>
+      </div>
 
         {/* Sticky Cost Overview (35% desktop) */}
         <aside
@@ -419,7 +440,6 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
 
           <button
             type="submit"
-            form="workload-audit-form"
             disabled={unconfirmedCount > 0}
             className="hidden lg:inline-flex w-full items-center justify-center rounded-xl bg-[#126C5D] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0e574b] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BDF887]"
           >
@@ -432,9 +452,16 @@ export function AnalyzeClient({ aiIntakeEnabled = true }: AnalyzeClientProps) {
               : "Deterministic micro-dollar calculation. Your draft persists in localStorage."}
           </p>
         </aside>
-      </div>
+      </form>
 
-      {report && <TempResultsPreview report={report} workloads={workloads} />}
+      {report && (
+        <div id="optimization-preview-section">
+          <TempResultsPreview
+            report={report}
+            workloads={submittedWorkloads ?? workloads}
+          />
+        </div>
+      )}
     </div>
   );
 }
